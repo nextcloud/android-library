@@ -140,6 +140,7 @@ public class RemoteOperationResult<T extends Object> implements Serializable {
         LOCKED,
         SIGNING_TOS_NEEDED,
         OUT_OF_MEMORY,
+        PASSWORD_CONFIRMATION_REQUIRED,
 
         // Cancelled by user
         USER_CANCELLED
