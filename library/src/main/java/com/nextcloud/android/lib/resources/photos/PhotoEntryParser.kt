@@ -42,9 +42,14 @@ internal object PhotoEntryParser {
     private fun toEntry(
         response: DavResponse,
         userId: String
+    ): PhotoEntry? = entry(response, remotePath(response.href, userId))
+
+    /** The entry of one response with a file id, at [remotePath] (also for children of Photos collections). */
+    fun entry(
+        response: DavResponse,
+        remotePath: String
     ): PhotoEntry? =
         response.text(PhotoDavProperty.FILE_ID.key)?.toLongOrNull()?.let { fileId ->
-            val remotePath = remotePath(response.href, userId)
             PhotoEntry(
                 fileId = fileId,
                 remotePath = remotePath,
@@ -52,7 +57,7 @@ internal object PhotoEntryParser {
                 mimeType = response.text(PhotoDavProperty.CONTENT_TYPE.key),
                 size = response.text(PhotoDavProperty.SIZE.key)?.toLongOrNull(),
                 etag = response.text(PhotoDavProperty.ETAG.key)?.removeSurrounding(QUOTE),
-                lastModified = response.text(PhotoDavProperty.LAST_MODIFIED.key)?.let(::parseHttpDate),
+                lastModified = lastModified(response),
                 uploadTime = response.text(PhotoDavProperty.UPLOAD_TIME.key)?.toLongOrNull(),
                 favorite = response.flag(PhotoDavProperty.FAVORITE),
                 permissions = response.text(PhotoDavProperty.PERMISSIONS.key),
@@ -82,6 +87,10 @@ internal object PhotoEntryParser {
         val decoded = URLDecoder.decode(href.replace(PLUS, ENCODED_PLUS), UTF_8)
         return decoded.substringAfter(AccountUtils.WEBDAV_PATH_9_0 + SEPARATOR + FILES + SEPARATOR + userId)
     }
+
+    /** `d:getlastmodified` in unix seconds. */
+    fun lastModified(response: DavResponse): Long? =
+        response.text(PhotoDavProperty.LAST_MODIFIED.key)?.let(::parseHttpDate)
 
     private fun DavResponse.flag(property: PhotoDavProperty): Boolean? =
         text(property.key)?.let { it == TRUE || it == ONE }
