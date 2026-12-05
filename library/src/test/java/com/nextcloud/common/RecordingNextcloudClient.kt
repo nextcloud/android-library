@@ -20,11 +20,13 @@ import okio.Buffer
 
 /**
  * A mocked [NextcloudClient] for user [USER] on [BASE_URL] whose requests never leave the test: each one is recorded
- * in [requests] and answered with [code] and [body].
+ * in [requests] and answered with [code] (or what [codes] returns for it), [body] and [headers].
  */
 class RecordingNextcloudClient(
     code: Int,
-    body: String = ""
+    body: String = "",
+    headers: Map<String, String> = emptyMap(),
+    codes: ((Request) -> Int)? = null
 ) {
     val requests = mutableListOf<Request>()
 
@@ -37,13 +39,17 @@ class RecordingNextcloudClient(
                     .Builder()
                     .request(chain.request())
                     .protocol(Protocol.HTTP_1_1)
-                    .code(code)
+                    .code(codes?.invoke(chain.request()) ?: code)
                     .message("")
+                    .apply { headers.forEach { (name, value) -> header(name, value) } }
                     .body(body.toResponseBody())
                     .build()
             }.build()
 
     private val davUri = mock<Uri>().also { whenever(it.toString()).thenReturn("$BASE_URL/remote.php/dav") }
+
+    private val uploadUri =
+        mock<Uri>().also { whenever(it.toString()).thenReturn("$BASE_URL/remote.php/dav/uploads") }
 
     val client: NextcloudClient =
         mock<NextcloudClient>().also {
@@ -51,6 +57,7 @@ class RecordingNextcloudClient(
             whenever(it.credentials).thenReturn(CREDENTIALS)
             whenever(it.followRedirects).thenReturn(false)
             whenever(it.davUri).thenReturn(davUri)
+            whenever(it.uploadUri).thenReturn(uploadUri)
             whenever(it.getUserIdEncoded()).thenReturn(USER)
             whenever(it.getUserIdPlain()).thenReturn(USER)
             whenever(it.getFilesDavUri(anyOrNull())).thenAnswer { call ->
