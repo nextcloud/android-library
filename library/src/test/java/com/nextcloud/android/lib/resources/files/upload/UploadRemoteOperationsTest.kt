@@ -58,6 +58,19 @@ class UploadRemoteOperationsTest {
     }
 
     @Test
+    fun putWithIfMatchReplacesOnlyThatVersion() {
+        val server = RecordingNextcloudClient(204, headers = mapOf("ETag" to "\"e2\""))
+
+        val result = PutFileRemoteOperation("/a.json", "x".toRequestBody(), ifMatch = "e1").execute(server.client)
+
+        val request = server.requests.single()
+        assertEquals("\"e1\"", request.header("If-Match"))
+        assertNull(request.header("If-None-Match"))
+        assertTrue(result.isSuccess)
+        assertEquals("e2", result.resultData.etag)
+    }
+
+    @Test
     fun putOnExistingFileFails() {
         val result = PutFileRemoteOperation("/a.jpg", "x".toRequestBody()).execute(RecordingNextcloudClient(412).client)
 
