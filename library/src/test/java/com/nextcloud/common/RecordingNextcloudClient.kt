@@ -51,6 +51,8 @@ class RecordingNextcloudClient(
     private val uploadUri =
         mock<Uri>().also { whenever(it.toString()).thenReturn("$BASE_URL/remote.php/dav/uploads") }
 
+    private val baseUri = mock<Uri>().also { whenever(it.toString()).thenReturn(BASE_URL) }
+
     val client: NextcloudClient =
         mock<NextcloudClient>().also {
             whenever(it.client).thenReturn(okHttpClient)
@@ -58,6 +60,7 @@ class RecordingNextcloudClient(
             whenever(it.followRedirects).thenReturn(false)
             whenever(it.davUri).thenReturn(davUri)
             whenever(it.uploadUri).thenReturn(uploadUri)
+            whenever(it.baseUri).thenReturn(baseUri)
             whenever(it.getUserIdEncoded()).thenReturn(USER)
             whenever(it.getUserIdPlain()).thenReturn(USER)
             whenever(it.getFilesDavUri(anyOrNull())).thenAnswer { call ->

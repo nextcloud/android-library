@@ -138,4 +138,34 @@ class PhotoAlbumWriteOperationsTest {
 
         assertFalse(result.isSuccess)
     }
+
+    @Test
+    fun setsCollaboratorsAsJsonInXml() {
+        val response =
+            """<?xml version="1.0"?><d:multistatus xmlns:d="DAV:" xmlns:nc="http://nextcloud.org/ns">""" +
+                """<d:response><d:href>/remote.php/dav/photos/admin/albums/Trip</d:href><d:propstat><d:prop>""" +
+                """<nc:collaborators/></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>""" +
+                """</d:multistatus>"""
+        val server = RecordingNextcloudClient(207, response)
+        val collaborators =
+            listOf(
+                PhotoAlbumCollaborator("bob", "Bob \"B\"", PhotoAlbumCollaborator.TYPE_USER),
+                PhotoAlbumCollaborator("family", "Family", PhotoAlbumCollaborator.TYPE_GROUP),
+                PhotoAlbumCollaborator("", "Public link", PhotoAlbumCollaborator.TYPE_LINK)
+            )
+
+        val result = UpdatePhotoAlbumRemoteOperation("Trip", collaborators = collaborators).execute(server.client)
+
+        val body = server.requests.single().bodyAsString()
+        val json =
+            """[{"id":"bob","label":"Bob \"B\"","type":0},{"id":"family","label":"Family","type":1},""" +
+                """{"id":"","label":"Public link","type":3}]"""
+        assertTrue(body, body.contains("<nc:collaborators>" + json.replace("\"", "&quot;") + "</nc:collaborators>"))
+        assertTrue(result.isSuccess)
+    }
+
+    @Test
+    fun emptyCollaboratorsUnshareEverything() {
+        assertEquals("[]", UpdatePhotoAlbumRemoteOperation.collaboratorsJson(emptyList()))
+    }
 }
