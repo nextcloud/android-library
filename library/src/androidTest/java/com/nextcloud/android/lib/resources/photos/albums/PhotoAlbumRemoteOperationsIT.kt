@@ -68,6 +68,43 @@ class PhotoAlbumRemoteOperationsIT : AbstractIT() {
         assertFalse(GetPhotoAlbumRemoteOperation(RENAMED).execute(nextcloudClient).isSuccess)
     }
 
+    @Test
+    fun publicLinkIsCreatedReadBackAndRemoved() {
+        assertTrue(CreatePhotoAlbumRemoteOperation(ALBUM).execute(nextcloudClient).isSuccess)
+        val link = PhotoAlbumCollaborator("", "Public link", PhotoAlbumCollaborator.TYPE_LINK)
+        assertTrue(setCollaborators(listOf(link)))
+
+        val shared = collaborators().single()
+        assertEquals(PhotoAlbumCollaborator.TYPE_LINK, shared.type)
+        assertEquals(LINK_TOKEN_LENGTH, shared.id.length)
+
+        assertTrue(setCollaborators(emptyList()))
+        assertTrue(collaborators().isEmpty())
+    }
+
+    @Test
+    fun sharesWithAUserFoundBySearch() {
+        val other = client2.userId
+        val self = nextcloudClient.getUserIdPlain()
+        val search = SearchPhotoAlbumShareesRemoteOperation(other).execute(nextcloudClient)
+        assertTrue(search.isSuccess)
+        val sharee = search.resultData!!.first { it.id == other }
+        assertTrue(search.resultData!!.none { it.type == PhotoAlbumCollaborator.TYPE_USER && it.id == self })
+
+        assertTrue(CreatePhotoAlbumRemoteOperation(ALBUM).execute(nextcloudClient).isSuccess)
+        assertTrue(setCollaborators(listOf(sharee)))
+
+        val collaborator = collaborators().single()
+        assertEquals(other, collaborator.id)
+        assertEquals(PhotoAlbumCollaborator.TYPE_USER, collaborator.type)
+    }
+
+    private fun setCollaborators(collaborators: List<PhotoAlbumCollaborator>): Boolean =
+        UpdatePhotoAlbumRemoteOperation(ALBUM, collaborators = collaborators).execute(nextcloudClient).isSuccess
+
+    private fun collaborators(): List<PhotoAlbumCollaborator> =
+        GetPhotoAlbumRemoteOperation(ALBUM).execute(nextcloudClient).resultData!!.collaborators
+
     private fun upload(remotePath: String) {
         val localPath = getFile("gps.jpg").absolutePath
         assertTrue(
@@ -79,5 +116,6 @@ class PhotoAlbumRemoteOperationsIT : AbstractIT() {
         const val FOLDER = "/photosAlbums"
         const val ALBUM = "Album ä & co"
         const val RENAMED = "Album renamed"
+        const val LINK_TOKEN_LENGTH = 32
     }
 }
