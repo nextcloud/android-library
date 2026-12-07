@@ -1,0 +1,26 @@
+[
+    {
+        "basename": "",
+        "etag": "7f0eb20fbce739fc484ec9e38d1d3c84",
+        "fileid": 690,
+        "filename": "/",
+        "lastmod": 1796663558,
+        "mime": "httpd/unix-directory",
+        "size": 62468717,
+        "type": "dir",
+        "permissions": "CKGWDR",
+        "hasPreview": false
+    },
+    {
+        "basename": "BobTrip",
+        "etag": "6b16e906ba7ad",
+        "fileid": 917,
+        "filename": "/BobTrip",
+        "lastmod": 1796663558,
+        "mime": "httpd/unix-directory",
+        "size": 2856,
+        "type": "dir",
+        "permissions": "CKGWDR",
+        "hasPreview": false
+    }
+]

@@ -80,7 +80,8 @@ internal object PhotoEntryParser {
             )
         }
 
-    private fun remotePath(
+    /** The path of [href] relative to the files root of [userId]. */
+    fun remotePath(
         href: String,
         userId: String
     ): String {

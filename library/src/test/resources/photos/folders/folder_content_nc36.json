@@ -1,0 +1,54 @@
+[
+    {
+        "id": "2677",
+        "filename": "/Photos",
+        "mtime": 1795356271,
+        "mime": "httpd/unix-directory",
+        "size": 328209680,
+        "type": "dir",
+        "permissions": "RGDNVCK",
+        "owner": "admin",
+        "attributes": {
+            "etag": "6b02f66f8b182",
+            "hasPreview": false,
+            "favorite": 0
+        }
+    },
+    {
+        "id": "2701",
+        "filename": "/Photos/Lisbon 2025",
+        "mtime": 1795356200,
+        "mime": "httpd/unix-directory",
+        "size": 9812345,
+        "type": "dir",
+        "permissions": "RGDNVCK",
+        "owner": "admin",
+        "attributes": {
+            "etag": "6b02f66f8b100",
+            "hasPreview": false,
+            "favorite": 1,
+            "previews": [
+                {"id": "2702", "etag": "a1"},
+                {"id": "2703", "etag": "a2"},
+                {"id": "2704", "etag": "a3"},
+                {"id": "2705", "etag": "a4"}
+            ]
+        }
+    },
+    {
+        "id": "2690",
+        "filename": "/Photos/IMG_0001.HEIC",
+        "mtime": 1795356100,
+        "mime": "image/heic",
+        "size": 2456789,
+        "type": "file",
+        "permissions": "RGDNVW",
+        "owner": "admin",
+        "attributes": {
+            "etag": "f00dfeed",
+            "hasPreview": true,
+            "favorite": 0,
+            "metadata-photos-original_date_time": 1717581480
+        }
+    }
+]
