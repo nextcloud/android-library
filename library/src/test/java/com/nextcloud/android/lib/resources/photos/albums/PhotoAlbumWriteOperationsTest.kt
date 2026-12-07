@@ -16,6 +16,7 @@ import org.junit.Test
 
 class PhotoAlbumWriteOperationsTest {
     private val albums = "$BASE_URL/remote.php/dav/photos/admin/albums"
+    private val sharedAlbum = "$BASE_URL/remote.php/dav/photos/admin/sharedalbums/Trip%20%28bob%29"
 
     @Test
     fun createsWithMkcol() {
@@ -83,6 +84,40 @@ class PhotoAlbumWriteOperationsTest {
         assertEquals("COPY", request.method)
         assertEquals("$BASE_URL/remote.php/dav/files/admin/Photos/2024/IMG%201.jpg", request.url.toString())
         assertEquals("$albums/Trip/IMG%201.jpg", request.header("Destination"))
+        assertTrue(result.isSuccess)
+    }
+
+    @Test
+    fun addsOwnFileToSharedAlbum() {
+        val server = RecordingNextcloudClient(201)
+
+        val result =
+            AddToPhotoAlbumRemoteOperation("Trip (bob)", "/Photos/a.jpg", PhotoAlbumHome.SHARED)
+                .execute(server.client)
+
+        val request = server.requests.single()
+        assertEquals("COPY", request.method)
+        assertEquals("$BASE_URL/remote.php/dav/files/admin/Photos/a.jpg", request.url.toString())
+        assertEquals(
+            "$sharedAlbum/a.jpg",
+            request.header("Destination")
+        )
+        assertTrue(result.isSuccess)
+    }
+
+    @Test
+    fun leavesSharedAlbumWithDelete() {
+        val server = RecordingNextcloudClient(204)
+
+        val result = DeletePhotoAlbumRemoteOperation("Trip (bob)", PhotoAlbumHome.SHARED).execute(server.client)
+
+        assertEquals(
+            "$BASE_URL/remote.php/dav/photos/admin/sharedalbums/Trip%20%28bob%29",
+            server.requests
+                .single()
+                .url
+                .toString()
+        )
         assertTrue(result.isSuccess)
     }
 
