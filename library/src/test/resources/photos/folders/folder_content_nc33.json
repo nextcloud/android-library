@@ -1,0 +1,38 @@
+[
+    {
+        "basename": "FsFixture",
+        "etag": "6b16e905af349",
+        "fileid": 908,
+        "filename": "/FsFixture",
+        "lastmod": 1796663557,
+        "mime": "httpd/unix-directory",
+        "size": 8574,
+        "type": "dir",
+        "permissions": "CKGWDR",
+        "hasPreview": false
+    },
+    {
+        "basename": "Trip",
+        "etag": "6b16e9042f538",
+        "fileid": 909,
+        "filename": "/FsFixture/Trip",
+        "lastmod": 1796663556,
+        "mime": "httpd/unix-directory",
+        "size": 2856,
+        "type": "dir",
+        "permissions": "CKGWDR",
+        "hasPreview": false
+    },
+    {
+        "basename": "top.jpg",
+        "etag": "3849f043c8c1649fa3c955a5dd14698c",
+        "fileid": 912,
+        "filename": "/FsFixture/top.jpg",
+        "lastmod": 1796663555,
+        "mime": "image/jpeg",
+        "size": 2856,
+        "type": "file",
+        "permissions": "GWDR",
+        "hasPreview": true
+    }
+]
