@@ -6,6 +6,8 @@
  */
 package com.nextcloud.android.lib.resources.photos.albums
 
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
 import com.nextcloud.common.DavMultiStatusParser
 import com.nextcloud.common.NextcloudClient
 import com.nextcloud.operations.PropPatchMethod
@@ -22,6 +24,10 @@ import org.apache.commons.httpclient.HttpStatus
  * @param location free text, `""` clears it
  * @param description up to 2000 characters; Photos with the extended API only
  * @param coverFileId a file in the album, or -1 for none; Photos with the extended API only
+ * @param collaborators the whole list of users, groups and the public link the album is shared with (SH-1, SH-2).
+ *   The server compares it with what it has: users and groups not in it lose the album (with the photos they added),
+ *   new ones get it. A [PhotoAlbumCollaborator.TYPE_LINK] entry keeps the link; send one with an empty id to create
+ *   it, then read the token back with [GetPhotoAlbumRemoteOperation]. Unknown users or groups fail the update.
  */
 class UpdatePhotoAlbumRemoteOperation
     @JvmOverloads
@@ -29,7 +35,8 @@ class UpdatePhotoAlbumRemoteOperation
         private val name: String,
         private val location: String? = null,
         private val description: String? = null,
-        private val coverFileId: Long? = null
+        private val coverFileId: Long? = null,
+        private val collaborators: List<PhotoAlbumCollaborator>? = null
     ) : RemoteOperation<Unit>() {
         @Suppress("TooGenericExceptionCaught")
         override fun run(client: NextcloudClient): RemoteOperationResult<Unit> {
@@ -38,6 +45,7 @@ class UpdatePhotoAlbumRemoteOperation
                     location?.let { put(LOCATION, it) }
                     description?.let { put(DESCRIPTION, it) }
                     coverFileId?.let { put(COVER, it.toString()) }
+                    collaborators?.let { put(COLLABORATORS, collaboratorsJson(it)) }
                 }
             if (values.isEmpty()) return RemoteOperationResult(ResultCode.OK)
             val method =
@@ -78,11 +86,28 @@ class UpdatePhotoAlbumRemoteOperation
             private const val LOCATION = "nc:location"
             private const val DESCRIPTION = "nc:description"
             private const val COVER = "nc:cover"
+            private const val COLLABORATORS = "nc:collaborators"
             private val KEYS =
                 mapOf(
                     LOCATION to PhotoAlbumDav.LOCATION,
                     DESCRIPTION to PhotoAlbumDav.DESCRIPTION,
-                    COVER to PhotoAlbumDav.COVER
+                    COVER to PhotoAlbumDav.COVER,
+                    COLLABORATORS to PhotoAlbumDav.COLLABORATORS
                 )
+
+            /** The JSON list the Photos web app sends: `[{"id":"bob","label":"Bob","type":0}]`. */
+            internal fun collaboratorsJson(collaborators: List<PhotoAlbumCollaborator>): String {
+                val array = JsonArray()
+                collaborators.forEach {
+                    array.add(
+                        JsonObject().apply {
+                            addProperty("id", it.id)
+                            addProperty("label", it.label)
+                            addProperty("type", it.type)
+                        }
+                    )
+                }
+                return array.toString()
+            }
         }
     }
