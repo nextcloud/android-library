@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<d:error xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns">
+  <s:exception>Sabre\DAV\Exception\Forbidden</s:exception>
+  <s:message>You must provide a valid X-Recognize-Api-Key</s:message>
+</d:error>

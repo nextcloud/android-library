@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns">
+  <d:response>
+    <d:href>/remote.php/dav/recognize/admin/unassigned-faces/</d:href>
+    <d:propstat>
+      <d:prop>
+        <d:resourcetype>
+          <d:collection/>
+        </d:resourcetype>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+    <d:propstat>
+      <d:prop>
+        <nc:realpath/>
+        <nc:file-name/>
+        <nc:face-detections/>
+        <oc:fileid/>
+        <d:getcontenttype/>
+        <oc:size/>
+        <d:getetag/>
+        <d:getlastmodified/>
+        <nc:upload_time/>
+        <oc:favorite/>
+        <oc:permissions/>
+        <nc:mount-type/>
+        <oc:owner-id/>
+        <nc:has-preview/>
+        <nc:hidden/>
+        <nc:metadata-photos-original_date_time/>
+        <nc:metadata-photos-size/>
+        <nc:metadata-photos-gps/>
+        <nc:metadata-photos-place/>
+        <nc:metadata-blurhash/>
+        <nc:metadata-files-live-photo/>
+      </d:prop>
+      <d:status>HTTP/1.1 404 Not Found</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/recognize/admin/unassigned-faces/5-Gorilla.jpg</d:href>
+    <d:propstat>
+      <d:prop>
+        <d:resourcetype/>
+        <nc:realpath>/admin/files/Photos/Gorilla.jpg</nc:realpath>
+        <nc:file-name>Gorilla.jpg</nc:file-name>
+        <nc:face-detections>[{"id":5,"userId":"admin","fileId":20,"x":0.35,"y":0.1,"height":0.4,"width":0.3,"clusterId":-1,"title":null}]</nc:face-detections>
+        <oc:fileid>20</oc:fileid>
+        <d:getcontenttype>image/jpeg</d:getcontenttype>
+        <d:getetag>0a810a4a633880f36272cb141e6ef6aa</d:getetag>
+        <d:getlastmodified>Tue, 08 Dec 2026 04:01:20 GMT</d:getlastmodified>
+        <oc:favorite>0</oc:favorite>
+        <oc:permissions>GDNVW</oc:permissions>
+        <nc:has-preview>true</nc:has-preview>
+        <nc:metadata-photos-original_date_time>1341064060</nc:metadata-photos-original_date_time>
+        <nc:metadata-photos-size>
+          <width>1600</width>
+          <height>1067</height>
+        </nc:metadata-photos-size>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+    <d:propstat>
+      <d:prop>
+        <oc:size/>
+        <nc:upload_time/>
+        <nc:mount-type/>
+        <oc:owner-id/>
+        <nc:hidden/>
+        <nc:metadata-photos-gps/>
+        <nc:metadata-photos-place/>
+        <nc:metadata-blurhash/>
+        <nc:metadata-files-live-photo/>
+      </d:prop>
+      <d:status>HTTP/1.1 404 Not Found</d:status>
+    </d:propstat>
+  </d:response>
+</d:multistatus>
