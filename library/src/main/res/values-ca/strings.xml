@@ -22,6 +22,7 @@
     <string name="operation_cancelled">Operació cancel·lada per la persona que ha trucat</string>
     <string name="operation_cancelled_by_the_caller">Operació cancel·lada per la persona que ha trucat</string>
     <string name="operation_finished_http_code">L\'operació ha finalitzat amb el codi d\'estat HTTP %1$d (%2$s)</string>
+    <string name="out_of_memory">No hi ha prou memòria per a llegir el contingut</string>
     <string name="socket_exception">Excepció del sòcol</string>
     <string name="socket_timeout_exception">Excepció de temps d\'espera del sòcol</string>
     <string name="ssl_exception">Excepció SSL</string>
