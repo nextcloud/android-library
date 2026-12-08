@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns">
+  <d:response>
+    <d:href>/remote.php/dav/recognize/admin/faces/Anna/</d:href>
+    <d:propstat>
+      <d:prop>
+        <d:resourcetype>
+          <d:collection/>
+        </d:resourcetype>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+    <d:propstat>
+      <d:prop>
+        <nc:realpath/>
+        <nc:file-name/>
+        <nc:face-detections/>
+        <oc:fileid/>
+        <d:getcontenttype/>
+        <oc:size/>
+        <d:getetag/>
+        <d:getlastmodified/>
+        <nc:upload_time/>
+        <oc:favorite/>
+        <oc:permissions/>
+        <nc:mount-type/>
+        <oc:owner-id/>
+        <nc:has-preview/>
+        <nc:hidden/>
+        <nc:metadata-photos-original_date_time/>
+        <nc:metadata-photos-size/>
+        <nc:metadata-photos-gps/>
+        <nc:metadata-photos-place/>
+        <nc:metadata-blurhash/>
+        <nc:metadata-files-live-photo/>
+      </d:prop>
+      <d:status>HTTP/1.1 404 Not Found</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/recognize/admin/faces/Anna/1-Nextcloud%20community.jpg</d:href>
+    <d:propstat>
+      <d:prop>
+        <d:resourcetype/>
+        <nc:realpath>/admin/files/Photos/Nextcloud community.jpg</nc:realpath>
+        <nc:file-name>Nextcloud community.jpg</nc:file-name>
+        <nc:face-detections>[{"id":1,"userId":"admin","fileId":16,"x":0.1,"y":0.2,"height":0.2,"width":0.15,"clusterId":1,"title":"Anna"},{"id":3,"userId":"admin","fileId":16,"x":0.6,"y":0.2,"height":0.2,"width":0.15,"clusterId":2,"title":"2"}]</nc:face-detections>
+        <oc:fileid>16</oc:fileid>
+        <d:getcontenttype>image/jpeg</d:getcontenttype>
+        <d:getetag>87b9543bb57a1320e4dd96ca85a21289</d:getetag>
+        <d:getlastmodified>Tue, 08 Dec 2026 04:01:20 GMT</d:getlastmodified>
+        <oc:favorite>0</oc:favorite>
+        <oc:permissions>GDNVW</oc:permissions>
+        <nc:has-preview>true</nc:has-preview>
+        <nc:metadata-photos-original_date_time>1796702480</nc:metadata-photos-original_date_time>
+        <nc:metadata-photos-size>
+          <width>3000</width>
+          <height>2000</height>
+        </nc:metadata-photos-size>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+    <d:propstat>
+      <d:prop>
+        <oc:size/>
+        <nc:upload_time/>
+        <nc:mount-type/>
+        <oc:owner-id/>
+        <nc:hidden/>
+        <nc:metadata-photos-gps/>
+        <nc:metadata-photos-place/>
+        <nc:metadata-blurhash/>
+        <nc:metadata-files-live-photo/>
+      </d:prop>
+      <d:status>HTTP/1.1 404 Not Found</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/recognize/admin/faces/Anna/2-Library.jpg</d:href>
+    <d:propstat>
+      <d:prop>
+        <d:resourcetype/>
+        <nc:realpath>/admin/files/Photos/Library.jpg</nc:realpath>
+        <nc:file-name>Library.jpg</nc:file-name>
+        <nc:face-detections>[{"id":2,"userId":"admin","fileId":19,"x":0.4,"y":0.3,"height":0.25,"width":0.2,"clusterId":1,"title":"Anna"}]</nc:face-detections>
+        <oc:fileid>19</oc:fileid>
+        <d:getcontenttype>image/jpeg</d:getcontenttype>
+        <d:getetag>0a1c53700e76111f061f867eb8eb7711</d:getetag>
+        <d:getlastmodified>Tue, 08 Dec 2026 04:01:20 GMT</d:getlastmodified>
+        <oc:favorite>0</oc:favorite>
+        <oc:permissions>GDNVW</oc:permissions>
+        <nc:has-preview>true</nc:has-preview>
+        <nc:metadata-photos-original_date_time>1341258636</nc:metadata-photos-original_date_time>
+        <nc:metadata-photos-size>
+          <width>1600</width>
+          <height>1066</height>
+        </nc:metadata-photos-size>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+    <d:propstat>
+      <d:prop>
+        <oc:size/>
+        <nc:upload_time/>
+        <nc:mount-type/>
+        <oc:owner-id/>
+        <nc:hidden/>
+        <nc:metadata-photos-gps/>
+        <nc:metadata-photos-place/>
+        <nc:metadata-blurhash/>
+        <nc:metadata-files-live-photo/>
+      </d:prop>
+      <d:status>HTTP/1.1 404 Not Found</d:status>
+    </d:propstat>
+  </d:response>
+</d:multistatus>
