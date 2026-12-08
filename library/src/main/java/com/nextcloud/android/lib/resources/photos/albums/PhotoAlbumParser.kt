@@ -29,7 +29,7 @@ internal object PhotoAlbumParser {
     fun albums(input: InputStream): List<PhotoAlbum> =
         DavMultiStatusParser
             .parse(input)
-            .filter { it.isCollection() }
+            .filter(::isCollection)
             .mapNotNull(::album)
             .drop(1)
 
@@ -38,7 +38,7 @@ internal object PhotoAlbumParser {
 
     /** The files of an album; the album itself is left out. */
     fun items(input: InputStream): List<PhotoAlbumItem> =
-        DavMultiStatusParser.parse(input).filterNot { it.isCollection() }.mapNotNull(::item)
+        DavMultiStatusParser.parse(input).filterNot(::isCollection).mapNotNull(::item)
 
     private fun album(response: DavResponse): PhotoAlbum? {
         val name = lastSegment(response.href) ?: return null
@@ -108,10 +108,12 @@ internal object PhotoAlbumParser {
         )
     }
 
-    private fun DavResponse.isCollection(): Boolean =
-        properties[PhotoAlbumDav.RESOURCE_TYPE]?.childElements()?.any { it.localName == COLLECTION } == true
+    /** Whether the response is a collection (an album or a place), not a file. */
+    fun isCollection(response: DavResponse): Boolean =
+        response.properties[PhotoAlbumDav.RESOURCE_TYPE]?.childElements()?.any { it.localName == COLLECTION } == true
 
-    private fun lastSegment(href: String): String? =
+    /** The decoded last path segment of [href]: an album's, a place's or a child's name. */
+    fun lastSegment(href: String): String? =
         URLDecoder
             .decode(href.replace(PLUS, ENCODED_PLUS), UTF_8)
             .trimEnd('/')

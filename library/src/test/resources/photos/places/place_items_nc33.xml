@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns">
+  <d:response>
+    <d:href>/remote.php/dav/photos/admin/places/Lisbon/</d:href>
+    <d:propstat>
+      <d:prop>
+        <d:resourcetype>
+          <d:collection/>
+        </d:resourcetype>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+    <d:propstat>
+      <d:prop>
+        <d:getcontentlength/>
+        <d:getcontenttype/>
+        <d:getetag/>
+        <d:getlastmodified/>
+        <nc:metadata-blurhash/>
+        <nc:metadata-photos-size/>
+        <nc:metadata-photos-original_date_time/>
+        <nc:metadata-files-live-photo/>
+        <nc:metadata-photos-gps/>
+        <nc:metadata-photos-place/>
+        <nc:has-preview/>
+        <nc:hidden/>
+        <oc:favorite/>
+        <oc:fileid/>
+        <oc:permissions/>
+        <nc:photos-album-file-origin/>
+        <nc:photos-collection-file-original-filename/>
+        <nc:file-name/>
+      </d:prop>
+      <d:status>HTTP/1.1 404 Not Found</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/photos/admin/places/Lisbon/1034-lisbon.jpg</d:href>
+    <d:propstat>
+      <d:prop>
+        <d:getcontentlength>857</d:getcontentlength>
+        <d:getcontenttype>image/jpeg</d:getcontenttype>
+        <d:getetag>0db9832f28ccc4b709eb71540c21f289</d:getetag>
+        <d:getlastmodified>Tue, 08 Dec 2026 01:55:46 GMT</d:getlastmodified>
+        <d:resourcetype/>
+        <nc:metadata-blurhash>L26A0{p2fQp2tpfkfQfkfQfQfQfQ</nc:metadata-blurhash>
+        <nc:metadata-photos-size>
+          <width>64</width>
+          <height>48</height>
+        </nc:metadata-photos-size>
+        <nc:metadata-photos-original_date_time>1714564800</nc:metadata-photos-original_date_time>
+        <nc:metadata-photos-gps>
+          <latitude>38.7223</latitude>
+          <longitude>-9.1393</longitude>
+        </nc:metadata-photos-gps>
+        <nc:metadata-photos-place>Lisbon</nc:metadata-photos-place>
+        <nc:has-preview>true</nc:has-preview>
+        <nc:hidden>false</nc:hidden>
+        <oc:favorite>0</oc:favorite>
+        <oc:fileid>1034</oc:fileid>
+        <oc:permissions>GDNVW</oc:permissions>
+        <nc:file-name>lisbon.jpg</nc:file-name>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+    <d:propstat>
+      <d:prop>
+        <nc:metadata-files-live-photo/>
+        <nc:photos-album-file-origin/>
+        <nc:photos-collection-file-original-filename/>
+      </d:prop>
+      <d:status>HTTP/1.1 404 Not Found</d:status>
+    </d:propstat>
+  </d:response>
+</d:multistatus>
