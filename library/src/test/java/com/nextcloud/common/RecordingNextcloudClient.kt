@@ -20,11 +20,12 @@ import okio.Buffer
 
 /**
  * A mocked [NextcloudClient] for user [USER] on [BASE_URL] whose requests never leave the test: each one is recorded
- * in [requests] and answered with [code] and [body].
+ * in [requests] and answered with [code], [body] and [headers].
  */
 class RecordingNextcloudClient(
     code: Int,
-    body: String = ""
+    body: String = "",
+    headers: Map<String, String> = emptyMap()
 ) {
     val requests = mutableListOf<Request>()
 
@@ -40,6 +41,7 @@ class RecordingNextcloudClient(
                     .code(code)
                     .message("")
                     .body(body.toResponseBody())
+                    .apply { headers.forEach { (name, value) -> header(name, value) } }
                     .build()
             }.build()
 

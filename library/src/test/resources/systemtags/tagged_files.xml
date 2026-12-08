@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns">
+ <d:response>
+  <d:href>/remote.php/dav/files/admin/TagFixture/Sub</d:href>
+  <d:propstat>
+   <d:prop>
+    <d:resourcetype>
+     <d:collection/>
+    </d:resourcetype>
+    <oc:fileid>1002</oc:fileid>
+    <oc:size>0</oc:size>
+    <d:getetag>&quot;6b174f7247204&quot;</d:getetag>
+    <d:getlastmodified>Tue, 08 Dec 2026 00:29:38 GMT</d:getlastmodified>
+    <oc:favorite>0</oc:favorite>
+    <oc:permissions>RGDNVCK</oc:permissions>
+    <nc:mount-type></nc:mount-type>
+    <oc:owner-id>admin</oc:owner-id>
+    <nc:has-preview>false</nc:has-preview>
+    <nc:hidden>false</nc:hidden>
+   </d:prop>
+   <d:status>HTTP/1.1 200 OK</d:status>
+  </d:propstat>
+  <d:propstat>
+   <d:prop>
+    <d:getcontenttype/>
+    <nc:upload_time/>
+    <nc:metadata-photos-original_date_time/>
+    <nc:metadata-photos-size/>
+    <nc:metadata-photos-gps/>
+    <nc:metadata-photos-place/>
+    <nc:metadata-blurhash/>
+    <nc:metadata-files-live-photo/>
+   </d:prop>
+   <d:status>HTTP/1.1 404 Not Found</d:status>
+  </d:propstat>
+ </d:response>
+ <d:response>
+  <d:href>/remote.php/dav/files/admin/TagFixture/Beach%201.jpg</d:href>
+  <d:propstat>
+   <d:prop>
+    <d:resourcetype/>
+    <oc:fileid>1001</oc:fileid>
+    <d:getcontenttype>image/jpeg</d:getcontenttype>
+    <oc:size>324</oc:size>
+    <d:getetag>&quot;3503216e09cca2317b796afd48690c9d&quot;</d:getetag>
+    <d:getlastmodified>Tue, 08 Dec 2026 00:29:13 GMT</d:getlastmodified>
+    <nc:upload_time>0</nc:upload_time>
+    <oc:favorite>0</oc:favorite>
+    <oc:permissions>RGDNVW</oc:permissions>
+    <nc:mount-type></nc:mount-type>
+    <oc:owner-id>admin</oc:owner-id>
+    <nc:has-preview>true</nc:has-preview>
+    <nc:hidden>false</nc:hidden>
+    <nc:metadata-photos-original_date_time>1796689753</nc:metadata-photos-original_date_time>
+    <nc:metadata-photos-size>
+     <width>64</width>
+     <height>48</height>
+    </nc:metadata-photos-size>
+   </d:prop>
+   <d:status>HTTP/1.1 200 OK</d:status>
+  </d:propstat>
+  <d:propstat>
+   <d:prop>
+    <nc:metadata-photos-gps/>
+    <nc:metadata-photos-place/>
+    <nc:metadata-blurhash/>
+    <nc:metadata-files-live-photo/>
+   </d:prop>
+   <d:status>HTTP/1.1 404 Not Found</d:status>
+  </d:propstat>
+ </d:response>
+</d:multistatus>

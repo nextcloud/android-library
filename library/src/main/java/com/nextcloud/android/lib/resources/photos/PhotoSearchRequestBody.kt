@@ -110,7 +110,7 @@ internal object PhotoSearchRequestBody {
                 PhotoSearchCursor(oldest, earlier + now)
             }
 
-    private fun properties(set: PhotoPropertySet): List<PhotoDavProperty> =
+    internal fun properties(set: PhotoPropertySet): List<PhotoDavProperty> =
         when (set) {
             PhotoPropertySet.FULL -> FULL
             PhotoPropertySet.RECONCILIATION -> RECONCILIATION
