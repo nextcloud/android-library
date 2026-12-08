@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns">
+  <d:response>
+    <d:href>/remote.php/dav/photos/admin/places/</d:href>
+    <d:propstat>
+      <d:prop>
+        <nc:nbItems>3</nc:nbItems>
+        <nc:place-country></nc:place-country>
+        <d:resourcetype>
+          <d:collection/>
+        </d:resourcetype>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/photos/admin/places/S%C3%A3o%20Paulo/</d:href>
+    <d:propstat>
+      <d:prop>
+        <nc:last-photo>2001</nc:last-photo>
+        <nc:nbItems>2</nc:nbItems>
+        <nc:place-country>BR</nc:place-country>
+        <d:resourcetype>
+          <d:collection/>
+        </d:resourcetype>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/photos/admin/places/Nowhere/</d:href>
+    <d:propstat>
+      <d:prop>
+        <nc:last-photo>2002</nc:last-photo>
+        <nc:nbItems>1</nc:nbItems>
+        <nc:place-country></nc:place-country>
+        <d:resourcetype>
+          <d:collection/>
+        </d:resourcetype>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+  </d:response>
+</d:multistatus>
