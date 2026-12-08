@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns">
+  <d:response>
+    <d:href>/remote.php/dav/files/admin/Photos/Nextcloud%20community.jpg</d:href>
+    <d:propstat>
+      <d:prop>
+        <oc:fileid>16</oc:fileid>
+        <nc:face-detections>[{"id":1,"userId":"admin","fileId":16,"x":0.1,"y":0.2,"height":0.2,"width":0.15,"clusterId":1,"title":"Anna"},{"id":3,"userId":"admin","fileId":16,"x":0.6,"y":0.2,"height":0.2,"width":0.15,"clusterId":2,"title":"2"}]</nc:face-detections>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+  </d:response>
+</d:multistatus>

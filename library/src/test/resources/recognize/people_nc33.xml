@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns">
+  <d:response>
+    <d:href>/remote.php/dav/recognize/admin/faces/</d:href>
+    <d:propstat>
+      <d:prop>
+        <nc:nbItems>2</nc:nbItems>
+        <d:resourcetype>
+          <d:collection/>
+        </d:resourcetype>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+    <d:propstat>
+      <d:prop>
+        <nc:face-preview-image/>
+      </d:prop>
+      <d:status>HTTP/1.1 404 Not Found</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/recognize/admin/faces/Anna/</d:href>
+    <d:propstat>
+      <d:prop>
+        <nc:nbItems>2</nc:nbItems>
+        <nc:face-preview-image>{"fileid":19,"detection":{"id":2,"userId":"admin","fileId":19,"x":0.4,"y":0.3,"height":0.25,"width":0.2,"clusterId":1,"threshold":0}}</nc:face-preview-image>
+        <d:resourcetype>
+          <d:collection/>
+        </d:resourcetype>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/recognize/admin/faces/2/</d:href>
+    <d:propstat>
+      <d:prop>
+        <nc:nbItems>2</nc:nbItems>
+        <nc:face-preview-image>{"fileid":14,"detection":{"id":4,"userId":"admin","fileId":14,"x":0.3,"y":0.3,"height":0.3,"width":0.3,"clusterId":2,"threshold":0}}</nc:face-preview-image>
+        <d:resourcetype>
+          <d:collection/>
+        </d:resourcetype>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+  </d:response>
+</d:multistatus>
