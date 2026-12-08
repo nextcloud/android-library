@@ -22,6 +22,7 @@
     <string name="operation_cancelled">Actie geannulleerd door aanvrager</string>
     <string name="operation_cancelled_by_the_caller">Actie geannulleerd door aanvrager</string>
     <string name="operation_finished_http_code">Operatie eindigde met HTTP statuscode %1$d (%2$s)</string>
+    <string name="out_of_memory">Onvoldoende geheugen om inhoud te lezen</string>
     <string name="socket_exception">Socketfout</string>
     <string name="socket_timeout_exception">Socket time-out fout</string>
     <string name="ssl_exception">SSL-fout</string>

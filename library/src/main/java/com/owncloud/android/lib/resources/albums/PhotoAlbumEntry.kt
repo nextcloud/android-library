@@ -94,7 +94,7 @@ class PhotoAlbumEntry(
         private const val MILLIS = 1000L
         private const val PATH_SEPARATOR = '/'
         private const val JSON_KEY_START = "start"
-        private const val SHARE_LINK_PATH = "/apps/photos/public/"
+        private const val SHARE_LINK_PATH = "/index.php/apps/photos/public/"
         private val NC_NAMESPACE = Namespace.getNamespace("nc", WebdavEntry.NAMESPACE_NC)
     }
 }
