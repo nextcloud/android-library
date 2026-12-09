@@ -27,7 +27,7 @@ Material Design concerns. Everything is request → response → typed result.
 ## Project Structure: AI Agent Handling Guidelines
 
 - **Legacy package (`owncloud`):** `library/src/main/java/com/owncloud/android/lib/`
-  - Shared OCS types live here: `com.owncloud.android.lib.ocs` — `OcsResponse<T>` / `Ocs<T>`
+  - Shared OCS types live here: `com.owncloud.android.lib.ocs` — `OcsKotlinResponse<T>` / `OcsKotlin<T>`
     envelope, `ocsJson` (the strict shared `Json`), `SEPARATOR` (`"/"`).
 - **Modern package (`nextcloud`):** `library/src/main/java/com/nextcloud/android/lib/`
   - Remote operations: `…/resources/<feature>/`
@@ -75,10 +75,10 @@ existing one.
 - Decode with the shared strict parser, never a new `Json { }`:
 
 ```kotlin
-import com.owncloud.android.lib.ocs.OcsResponse   // { "ocs": { "data": T } } envelope
+import com.owncloud.android.lib.ocs.OcsKotlinResponse   // { "ocs": { "data": T } } envelope
 import com.owncloud.android.lib.ocs.ocsJson        // Json { ignoreUnknownKeys = true }
 
-val response = ocsJson.decodeFromString<OcsResponse<EntityLabels>>(method.getResponseBodyAsString())
+val response = ocsJson.decodeFromString<OcsKotlinResponse<EntityLabels>>(method.getResponseBodyAsString())
 val data = response.ocs.data
 ```
 
@@ -120,7 +120,7 @@ import com.nextcloud.common.NextcloudClient
 import com.nextcloud.operations.GetMethod
 import com.owncloud.android.lib.common.operations.RemoteOperationResult
 import com.owncloud.android.lib.common.utils.Log_OC
-import com.owncloud.android.lib.ocs.OcsResponse
+import com.owncloud.android.lib.ocs.OcsKotlinResponse
 import com.owncloud.android.lib.ocs.SEPARATOR
 import com.owncloud.android.lib.ocs.ocsJson
 import com.owncloud.android.lib.resources.OCSRemoteOperation
@@ -143,7 +143,7 @@ class GetAvailableHoldLabelsRemoteOperation(
             if (status != HttpStatus.SC_OK) {
                 return RemoteOperationResult(false, getMethod)   // guard clause — fail fast
             }
-            val response = ocsJson.decodeFromString<OcsResponse<List<HoldLabelInfo>>>(
+            val response = ocsJson.decodeFromString<OcsKotlinResponse<List<HoldLabelInfo>>>(
                 getMethod.getResponseBodyAsString()
             )
             val data = response.ocs.data
@@ -186,6 +186,24 @@ Why it is written this way — keep all of it:
 - **`failure(...)` helper** carries `@Suppress("DEPRECATION")` because `RemoteOperationResult.logMessage`
   is a deprecated Java accessor. Suppress at the usage only — never globally.
 
+## Repository pattern
+
+New feature areas expose a **repository** instead of individual `RemoteOperation`s (see
+[#815](https://github.com/nextcloud/android-library/issues/815)). Reference implementation:
+`library/src/main/java/com/nextcloud/android/lib/resources/users/`.
+
+- `<Feature>Repository` — interface with one `suspend fun` per server endpoint, named like the server
+  controller method (`getCurrentUser()`, `editUser(...)`), returning `RemoteOperationResult<T>`.
+- `<Feature>RemoteRepository(client: NextcloudClient, dispatcher = Dispatchers.IO)` — each method is
+  `withContext(dispatcher) { privateBlockingCall() }`; the private call follows the operation template above
+  (guard clause, single `return try`, one `catch` → `failure(...)`, `finally { releaseConnection() }`).
+- `<Feature>MockRepository` — in-memory implementation in the **main** source set, so consumers can use it in
+  their own unit tests and previews.
+- Request bodies are `internal @Serializable` models encoded with `ocsJson` — not `JSONRequestBody` (Gson).
+- Tests: unit tests for parsing and the mock repository (`runTest`); an `*RemoteRepositoryIT` against a real
+  server (`runBlocking`). Mocking the HTTP layer is not wanted.
+- Replaced Java operations stay in place, marked `@Deprecated` with a pointer to the repository method.
+
 ## Constants — no hardcoded strings
 
 - Path separators: reuse the shared `com.owncloud.android.lib.ocs.SEPARATOR` (`"/"`). Never inline `"/"`.
@@ -205,7 +223,7 @@ external limitations.
 
 Small, isolated tests with no live server. Add them beside the existing ones in
 `library/src/test/java/com/nextcloud/android/lib/resources/<feature>/`, mirroring the governance
-parsing tests — feed a sample OCS JSON string through `ocsJson.decodeFromString<OcsResponse<…>>(json)`
+parsing tests — feed a sample OCS JSON string through `ocsJson.decodeFromString<OcsKotlinResponse<…>>(json)`
 and assert the decoded fields.
 
 ```bash
@@ -272,7 +290,7 @@ Follow the
 
 ## Definition of done
 
-- [ ] No Gson introduced; all wire models `@Serializable`, decoded via `ocsJson` + `OcsResponse<T>`.
+- [ ] No Gson introduced; all wire models `@Serializable`, decoded via `ocsJson` + `OcsKotlinResponse<T>`.
 - [ ] No new Java classes.
 - [ ] Models/enums under `<feature>.model`; reusable types in `com.owncloud.android.lib.ocs`.
 - [ ] `run()` is a guard-clause + single `return try/catch/finally`; ≤ 2 returns; no nested if/else.

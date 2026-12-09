@@ -15,6 +15,7 @@ import kotlinx.parcelize.Parcelize
 /**
  * User information data model
  */
+@Deprecated("Use com.nextcloud.android.lib.resources.users.model.User")
 @Parcelize
 data class UserInfo(
     var id: String?,

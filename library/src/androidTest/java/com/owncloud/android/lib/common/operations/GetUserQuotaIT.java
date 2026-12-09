@@ -29,6 +29,7 @@ import org.junit.Test;
  *
  * @author Bartosz Przybylski
  */
+@SuppressWarnings("deprecation")
 public class GetUserQuotaIT extends AbstractIT {
 
     @Test

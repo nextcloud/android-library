@@ -18,7 +18,7 @@ thresholds that gate CI. Follow it for any endpoint work. The canonical referenc
 
 - Remote operations: `library/src/main/java/com/nextcloud/android/lib/resources/<feature>/`
 - Wire models/enums: `…/resources/<feature>/model/`
-- Shared OCS types: `com.owncloud.android.lib.ocs` — `OcsResponse<T>` / `Ocs<T>` envelope,
+- Shared OCS types: `com.owncloud.android.lib.ocs` — `OcsKotlinResponse<T>` / `OcsKotlin<T>` envelope,
   `ocsJson` (strict `Json`), `SEPARATOR` (`"/"`)
 - Unit tests: `library/src/test/java/…` &nbsp;·&nbsp; instrumented tests: `library/src/androidTest/java/…`
 
