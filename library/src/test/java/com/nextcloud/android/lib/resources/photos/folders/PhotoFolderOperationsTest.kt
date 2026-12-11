@@ -79,6 +79,29 @@ class PhotoFolderOperationsTest {
     }
 
     @Test
+    fun readsHowFoldersAreShared() {
+        val server = RecordingNextcloudClient(207, fixture("root_share_types.xml"))
+
+        val listing = ReadPhotoFolderRemoteOperation("/").execute(server.client).resultData!!
+
+        assertTrue(
+            server.requests
+                .single()
+                .bodyAsString()
+                .contains("<oc:share-types/>")
+        )
+        assertEquals(emptyList<Int>(), listing.folder.shareTypes)
+        assertEquals(
+            mapOf("Family" to listOf(0, 3), "Links" to listOf(3), "BobTrip" to emptyList()),
+            listing.subfolders.associate { it.name to it.shareTypes }
+        )
+        val received = listing.subfolders.single { it.name == "BobTrip" }
+        assertEquals("shared", received.mountType)
+        assertEquals("Bob Example", received.ownerDisplayName)
+        assertEquals("SRGDNVCK", received.permissions)
+    }
+
+    @Test
     fun readsTheRoot() {
         val server = RecordingNextcloudClient(207, fixture("folder_listing.xml"))
 
