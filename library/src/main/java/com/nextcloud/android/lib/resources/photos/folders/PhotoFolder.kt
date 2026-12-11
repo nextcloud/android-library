@@ -14,6 +14,8 @@ import com.nextcloud.android.lib.resources.photos.model.PhotoEntry
  * @param remotePath path relative to the user's files root, e.g. `/Photos/2024` (no trailing slash; `/` for the root)
  * @param mountType `nc:mount-type`: empty for own storage, `shared` for a received share, `group` for a group
  * folder, `external` for external storage
+ * @param shareTypes `oc:share-types`: how the user shares the folder (`ShareType` values: 0 user, 1 group, 3 link, 4
+ * email, 6 federated, 7 Team…); empty when it is not shared by the user
  */
 data class PhotoFolder(
     val fileId: Long,
@@ -25,7 +27,8 @@ data class PhotoFolder(
     val mountType: String? = null,
     val ownerId: String? = null,
     val ownerDisplayName: String? = null,
-    val favorite: Boolean? = null
+    val favorite: Boolean? = null,
+    val shareTypes: List<Int> = emptyList()
 )
 
 /** One folder's own entry, its subfolders and its files (a PROPFIND with depth 1). */
