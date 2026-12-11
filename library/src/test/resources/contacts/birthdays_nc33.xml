@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:card="urn:ietf:params:xml:ns:carddav" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns">
+  <d:response>
+    <d:href>/remote.php/dav/addressbooks/users/admin/contacts/anna-1.vcf</d:href>
+    <d:propstat>
+      <d:prop>
+        <card:address-data>BEGIN:VCARD&#13;
+VERSION:3.0&#13;
+UID:anna-1&#13;
+FN:Anna Schmidt&#13;
+N:Schmidt;Anna;;;&#13;
+NICKNAME:Anni&#13;
+BDAY:1985-04-12&#13;
+END:VCARD&#13;
+</card:address-data>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/addressbooks/users/admin/contacts/ben-1.vcf</d:href>
+    <d:propstat>
+      <d:prop>
+        <card:address-data>BEGIN:VCARD&#13;
+VERSION:3.0&#13;
+UID:ben-1&#13;
+FN:Ben&#13;
+BDAY;X-APPLE-OMIT-YEAR=1604:1604-11-27&#13;
+END:VCARD&#13;
+</card:address-data>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+  </d:response>
+  <d:response>
+    <d:href>/remote.php/dav/addressbooks/users/admin/contacts/default</d:href>
+    <d:propstat>
+      <d:prop>
+        <card:address-data>BEGIN:VCARD&#13;
+VERSION:3.0&#13;
+UID:0db5eba6-ff1c-4ecc-a842-4a0464fcc567&#13;
+FN:Leon Green&#13;
+BDAY;VALUE=DATE:20000101&#13;
+END:VCARD&#13;
+</card:address-data>
+      </d:prop>
+      <d:status>HTTP/1.1 200 OK</d:status>
+    </d:propstat>
+  </d:response>
+</d:multistatus>
