@@ -12,6 +12,7 @@ import com.nextcloud.android.lib.resources.photos.PhotoEntryParser
 import com.nextcloud.common.DavMultiStatusParser
 import com.nextcloud.common.DavResponse
 import com.nextcloud.common.NextcloudClient
+import com.nextcloud.common.childElements
 import com.nextcloud.operations.PropFindMethod
 import com.owncloud.android.lib.common.operations.RemoteOperation
 import com.owncloud.android.lib.common.operations.RemoteOperationResult
@@ -24,9 +25,9 @@ import org.apache.commons.httpclient.HttpStatus
 /**
  * A folder of the user's files with its subfolders and the files directly in it (PROPFIND, depth 1), files with the
  * properties of a full photos SEARCH (capture time, size in pixels, place, BlurHash, Live Photo peer, …) and folders
- * with who shared them. For a folders view like the Photos web app's: what the server's photos listing
- * ([GetPhotoFolderContentRemoteOperation]) names, read with everything a photo grid needs. A missing folder fails with
- * 404 (`FILE_NOT_FOUND`).
+ * with who shared them and how the user shares them (`oc:share-types`). For a folders view like the Photos web app's:
+ * what the server's photos listing ([GetPhotoFolderContentRemoteOperation]) names, read with everything a photo grid
+ * needs. A missing folder fails with 404 (`FILE_NOT_FOUND`).
  *
  * @param remotePath path relative to the user's files root, e.g. `/Photos/2024`; `/` for the root
  */
@@ -78,6 +79,8 @@ class ReadPhotoFolderRemoteOperation(
         private const val COLLECTION = "collection"
         private const val RESOURCE_TYPE = "{DAV:}resourcetype"
         private const val OWNER_DISPLAY_NAME = "{http://owncloud.org/ns}owner-display-name"
+        private const val SHARE_TYPES = "{http://owncloud.org/ns}share-types"
+        private const val SHARE_TYPE = "share-type"
         private const val QUOTE = "\""
         private const val TRUE = "true"
         private const val ONE = "1"
@@ -89,7 +92,7 @@ class ReadPhotoFolderRemoteOperation(
             buildString {
                 append("""<?xml version="1.0" encoding="UTF-8"?><d:propfind""")
                 NAMESPACES.forEach { (prefix, uri) -> append(""" xmlns:$prefix="$uri"""") }
-                append("><d:prop><d:resourcetype/><oc:owner-display-name/>")
+                append("><d:prop><d:resourcetype/><oc:owner-display-name/><oc:share-types/>")
                 PROPERTIES.forEach { append("<${it.element}/>") }
                 append("</d:prop></d:propfind>")
             }
@@ -127,9 +130,18 @@ class ReadPhotoFolderRemoteOperation(
                 mountType = response.text(PhotoDavProperty.MOUNT_TYPE.key),
                 ownerId = response.text(PhotoDavProperty.OWNER_ID.key),
                 ownerDisplayName = response.text(OWNER_DISPLAY_NAME),
-                favorite = response.text(PhotoDavProperty.FAVORITE.key)?.let { it == TRUE || it == ONE }
+                favorite = response.text(PhotoDavProperty.FAVORITE.key)?.let { it == TRUE || it == ONE },
+                shareTypes = shareTypes(response)
             )
         }
+
+        /** The `oc:share-type` values inside `oc:share-types`, in the server's order. */
+        private fun shareTypes(response: DavResponse): List<Int> =
+            response.properties[SHARE_TYPES]
+                ?.childElements()
+                ?.filter { it.localName == SHARE_TYPE }
+                ?.mapNotNull { it.textContent?.trim()?.toIntOrNull() }
+                .orEmpty()
 
         private fun isFolder(response: DavResponse): Boolean =
             response.href.endsWith(SEPARATOR) ||
