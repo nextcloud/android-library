@@ -20,14 +20,18 @@ import okio.Buffer
 
 /**
  * A mocked [NextcloudClient] for user [USER] on [BASE_URL] whose requests never leave the test: each one is recorded
- * in [requests] and answered with [code] (or what [codes] returns for it), [body] and [headers].
+ * in [requests] and answered with [code] (or what [codes] returns for it), [body] and [headers] — or, while there are
+ * any, with the next of [answers] (status and body), in order.
  */
 class RecordingNextcloudClient(
     code: Int,
     body: String = "",
     headers: Map<String, String> = emptyMap(),
-    codes: ((Request) -> Int)? = null
+    codes: ((Request) -> Int)? = null,
+    answers: List<Pair<Int, String>> = emptyList()
 ) {
+    private val queued = ArrayDeque(answers)
+
     val requests = mutableListOf<Request>()
 
     private val okHttpClient =
@@ -35,14 +39,15 @@ class RecordingNextcloudClient(
             .Builder()
             .addInterceptor { chain ->
                 requests.add(chain.request())
+                val answer = queued.removeFirstOrNull()
                 Response
                     .Builder()
                     .request(chain.request())
                     .protocol(Protocol.HTTP_1_1)
-                    .code(codes?.invoke(chain.request()) ?: code)
+                    .code(answer?.first ?: codes?.invoke(chain.request()) ?: code)
                     .message("")
                     .apply { headers.forEach { (name, value) -> header(name, value) } }
-                    .body(body.toResponseBody())
+                    .body((answer?.second ?: body).toResponseBody())
                     .build()
             }.build()
 
