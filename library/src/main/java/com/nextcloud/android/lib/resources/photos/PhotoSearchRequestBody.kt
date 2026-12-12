@@ -11,7 +11,6 @@ import com.nextcloud.android.lib.resources.photos.model.PhotoPropertySet
 import com.nextcloud.android.lib.resources.photos.model.PhotoSearchCursor
 import com.nextcloud.android.lib.resources.photos.model.PhotoSearchQuery
 import com.owncloud.android.lib.ocs.SEPARATOR
-import java.net.URLEncoder
 
 /**
  * Builds the SEARCH body for a [PhotoSearchQuery] (photos-server-api §5.1).
@@ -29,9 +28,6 @@ internal object PhotoSearchRequestBody {
 
     private const val FILES = "files"
     private const val FAVORITE_LITERAL = "1"
-    private const val UTF_8 = "UTF-8"
-    private const val ENCODED_SPACE = "%20"
-    private const val PLUS = "+"
 
     private val FULL =
         PhotoDavProperty.entries
@@ -54,7 +50,7 @@ internal object PhotoSearchRequestBody {
         )
 
     /**
-     * @param userId the user id as it appears in DAV paths (URL-encoded)
+     * @param userId the user id as it is (not URL-encoded)
      */
     fun build(
         query: PhotoSearchQuery,
@@ -117,16 +113,17 @@ internal object PhotoSearchRequestBody {
             PhotoPropertySet.MINIMAL -> MINIMAL
         }
 
+    /**
+     * The scope of one folder. Nextcloud reads `d:href` as a plain path (`/files/<user>/<folder>`), not URL-encoded:
+     * an encoded `Camera%20Uploads` matches nothing. Only the XML is escaped.
+     */
     private fun scope(
         userId: String,
         folder: String
     ): String {
-        val path =
-            folder
-                .split(SEPARATOR)
-                .filter { it.isNotEmpty() }
-                .joinToString("") { SEPARATOR + URLEncoder.encode(it, UTF_8).replace(PLUS, ENCODED_SPACE) }
-        return "<d:scope><d:href>$SEPARATOR$FILES$SEPARATOR$userId$path</d:href><d:depth>infinity</d:depth></d:scope>"
+        val path = folder.split(SEPARATOR).filter { it.isNotEmpty() }.joinToString("") { SEPARATOR + it }
+        val href = escape(SEPARATOR + FILES + SEPARATOR + userId + path)
+        return "<d:scope><d:href>$href</d:href><d:depth>infinity</d:depth></d:scope>"
     }
 
     private fun mimeTypes(mimeTypes: List<String>): String =

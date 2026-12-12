@@ -28,7 +28,7 @@ class SearchPhotosRemoteOperation(
 ) : RemoteOperation<PhotoSearchPage>() {
     @Suppress("TooGenericExceptionCaught")
     override fun run(client: NextcloudClient): RemoteOperationResult<PhotoSearchPage> {
-        val body = PhotoSearchRequestBody.build(query, client.getUserIdEncoded())
+        val body = PhotoSearchRequestBody.build(query, client.getUserIdPlain())
         val searchMethod = SearchMethod(client.davUri.toString(), body.toRequestBody(XML_MEDIA_TYPE.toMediaType()))
         return try {
             val status = client.execute(searchMethod)
