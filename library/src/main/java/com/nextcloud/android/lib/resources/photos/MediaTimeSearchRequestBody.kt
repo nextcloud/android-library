@@ -8,7 +8,6 @@ package com.nextcloud.android.lib.resources.photos
 
 import com.nextcloud.android.lib.resources.photos.model.MediaTimeSearchQuery
 import com.owncloud.android.lib.ocs.SEPARATOR
-import java.net.URLEncoder
 
 /**
  * Builds the SEARCH body for a [MediaTimeSearchQuery]: media types by prefix, and either time in the window. Files
@@ -16,9 +15,6 @@ import java.net.URLEncoder
  */
 internal object MediaTimeSearchRequestBody {
     private const val FILES = "files"
-    private const val UTF_8 = "UTF-8"
-    private const val ENCODED_SPACE = "%20"
-    private const val PLUS = "+"
     private val MEDIA_TYPE_PATTERNS = listOf("image/%", "video/%")
 
     /** What a backup compares: identity, size, both times, pixel size and checksums. */
@@ -37,7 +33,7 @@ internal object MediaTimeSearchRequestBody {
         )
 
     /**
-     * @param userId the user id as it appears in DAV paths (URL-encoded)
+     * @param userId the user id as it is (not URL-encoded)
      */
     fun build(
         query: MediaTimeSearchQuery,
@@ -76,16 +72,17 @@ internal object MediaTimeSearchRequestBody {
         query: MediaTimeSearchQuery
     ): Int? = if (count >= query.pageSize) query.offset + count else null
 
+    /**
+     * The scope of one folder. Nextcloud reads `d:href` as a plain path (`/files/<user>/<folder>`), not URL-encoded:
+     * an encoded `Camera%20Uploads` matches nothing. Only the XML is escaped.
+     */
     private fun scope(
         userId: String,
         folder: String
     ): String {
-        val path =
-            folder
-                .split(SEPARATOR)
-                .filter { it.isNotEmpty() }
-                .joinToString("") { SEPARATOR + URLEncoder.encode(it, UTF_8).replace(PLUS, ENCODED_SPACE) }
-        return "<d:scope><d:href>$SEPARATOR$FILES$SEPARATOR$userId$path</d:href><d:depth>infinity</d:depth></d:scope>"
+        val path = folder.split(SEPARATOR).filter { it.isNotEmpty() }.joinToString("") { SEPARATOR + it }
+        val href = escape(SEPARATOR + FILES + SEPARATOR + userId + path)
+        return "<d:scope><d:href>$href</d:href><d:depth>infinity</d:depth></d:scope>"
     }
 
     private fun between(
@@ -104,4 +101,11 @@ internal object MediaTimeSearchRequestBody {
     ): String = "<d:like>${prop(property)}<d:literal>$pattern</d:literal></d:like>"
 
     private fun prop(property: PhotoDavProperty): String = "<d:prop><${property.element}/></d:prop>"
+
+    private fun escape(text: String): String =
+        text
+            .replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+            .replace("\"", "&quot;")
 }
