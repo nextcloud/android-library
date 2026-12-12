@@ -19,6 +19,7 @@ internal object PhotoAlbumDav {
     private const val ENCODED_SPACE = "%20"
     private const val SEPARATOR = "/"
     private const val PHOTOS = "photos"
+    private const val PHOTOS_PUBLIC = "photospublic"
     private const val XML_MEDIA_TYPE = "text/xml; charset=utf-8"
     private const val NAMESPACES =
         """xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns""""
@@ -74,7 +75,16 @@ internal object PhotoAlbumDav {
     /** One path segment, percent-encoded (spaces as `%20`). */
     fun encode(segment: String): String = URLEncoder.encode(segment, UTF_8).replace(PLUS, ENCODED_SPACE)
 
+    /** A public album, `/remote.php/dav/photospublic/<token>/`; anyone with the link may read it. */
+    fun publicAlbumUri(
+        client: NextcloudClient,
+        token: String
+    ): String = client.davUri.toString() + SEPARATOR + PHOTOS_PUBLIC + SEPARATOR + encode(token) + SEPARATOR
+
     fun albumPropFind(): RequestBody = propFind(ALBUM_PROPERTIES)
+
+    /** The album's properties and its files' in one Depth 1 PROPFIND. */
+    fun albumWithItemsPropFind(): RequestBody = propFind(ALBUM_PROPERTIES + ITEM_PROPERTIES)
 
     fun itemPropFind(): RequestBody = propFind(ITEM_PROPERTIES)
 

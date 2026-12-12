@@ -6,6 +6,7 @@
  */
 package com.nextcloud.android.lib.resources.photos.albums
 
+import com.nextcloud.common.NextcloudClient
 import com.owncloud.android.AbstractIT
 import com.owncloud.android.lib.resources.files.CreateFolderRemoteOperation
 import com.owncloud.android.lib.resources.files.UploadFileRemoteOperation
@@ -80,6 +81,32 @@ class PhotoAlbumRemoteOperationsIT : AbstractIT() {
 
         assertTrue(setCollaborators(emptyList()))
         assertTrue(collaborators().isEmpty())
+    }
+
+    @Test
+    fun publicAlbumIsReadWithoutAnAccount() {
+        upload("$FOLDER/a b.jpg")
+        assertTrue(CreatePhotoAlbumRemoteOperation(ALBUM).execute(nextcloudClient).isSuccess)
+        assertTrue(AddToPhotoAlbumRemoteOperation(ALBUM, "$FOLDER/a b.jpg").execute(nextcloudClient).isSuccess)
+        assertTrue(
+            setCollaborators(listOf(PhotoAlbumCollaborator("", "Public link", PhotoAlbumCollaborator.TYPE_LINK)))
+        )
+        val token = collaborators().single().id
+        val anonymous = NextcloudClient(nextcloudClient.baseUri, token, PublicPhotoAlbum.credentials(token), context)
+
+        val public = GetPublicPhotoAlbumRemoteOperation(token).execute(anonymous).resultData!!
+
+        assertEquals(ALBUM, public.album.title)
+        assertEquals(1, public.album.itemCount)
+        val item = public.items.single()
+        assertEquals("a b.jpg", item.name)
+        assertEquals(null, item.ownerPath)
+
+        assertTrue(setCollaborators(emptyList()))
+        assertEquals(
+            HttpStatus.SC_NOT_FOUND,
+            GetPublicPhotoAlbumRemoteOperation(token).execute(anonymous).httpCode
+        )
     }
 
     @Test

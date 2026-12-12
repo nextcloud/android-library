@@ -36,6 +36,13 @@ internal object PhotoAlbumParser {
     /** The album of a Depth 0 PROPFIND. */
     fun album(input: InputStream): PhotoAlbum? = DavMultiStatusParser.parse(input).firstOrNull()?.let(::album)
 
+    /** A public album with its files, from one Depth 1 PROPFIND; null when the album itself is missing. */
+    fun publicAlbum(input: InputStream): PublicPhotoAlbum? {
+        val responses = DavMultiStatusParser.parse(input)
+        val album = responses.firstOrNull()?.takeIf(::isCollection)?.let(::album) ?: return null
+        return PublicPhotoAlbum(album, responses.drop(1).filterNot(::isCollection).mapNotNull(::item))
+    }
+
     /** The files of an album; the album itself is left out. */
     fun items(input: InputStream): List<PhotoAlbumItem> =
         DavMultiStatusParser.parse(input).filterNot(::isCollection).mapNotNull(::item)
