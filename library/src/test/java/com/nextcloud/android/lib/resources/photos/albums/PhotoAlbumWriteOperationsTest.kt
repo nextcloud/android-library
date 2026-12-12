@@ -14,6 +14,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@Suppress("TooManyFunctions") // one test per request shape
 class PhotoAlbumWriteOperationsTest {
     private val albums = "$BASE_URL/remote.php/dav/photos/admin/albums"
     private val sharedAlbum = "$BASE_URL/remote.php/dav/photos/admin/sharedalbums/Trip%20%28bob%29"
@@ -196,6 +197,23 @@ class PhotoAlbumWriteOperationsTest {
             """[{"id":"bob","label":"Bob \"B\"","type":0},{"id":"family","label":"Family","type":1},""" +
                 """{"id":"","label":"Public link","type":3}]"""
         assertTrue(body, body.contains("<nc:collaborators>" + json.replace("\"", "&quot;") + "</nc:collaborators>"))
+        assertTrue(result.isSuccess)
+    }
+
+    @Test
+    fun setsFiltersAsJsonInXml() {
+        val response =
+            """<?xml version="1.0"?><d:multistatus xmlns:d="DAV:" xmlns:nc="http://nextcloud.org/ns">""" +
+                """<d:response><d:href>/remote.php/dav/photos/admin/albums/Trip</d:href><d:propstat><d:prop>""" +
+                """<nc:filters/></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>""" +
+                """</d:multistatus>"""
+        val server = RecordingNextcloudClient(207, response)
+        val filters = """{"date-range":[{"start":1735689600000,"end":1738281600000}],"places":["Lisbon"]}"""
+
+        val result = UpdatePhotoAlbumRemoteOperation("Trip", filters = filters).execute(server.client)
+
+        val body = server.requests.single().bodyAsString()
+        assertTrue(body, body.contains("<nc:filters>" + filters.replace("\"", "&quot;") + "</nc:filters>"))
         assertTrue(result.isSuccess)
     }
 
