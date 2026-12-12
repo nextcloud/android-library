@@ -28,15 +28,20 @@ import org.apache.commons.httpclient.HttpStatus
  *   The server compares it with what it has: users and groups not in it lose the album (with the photos they added),
  *   new ones get it. A [PhotoAlbumCollaborator.TYPE_LINK] entry keeps the link; send one with an empty id to create
  *   it, then read the token back with [GetPhotoAlbumRemoteOperation]. Unknown users or groups fail the update.
+ * @param filters the album's smart filters as the JSON text the Photos app stores (`nc:filters`), for example
+ *   `{"date-range":[{"start":1735689600000,"end":1738281600000}],"places":["Lisbon"]}` (AL-6). The server adds the
+ *   photos that match them (origin [PhotoAlbumItem.ORIGIN_FILTERS]); `{}` or empty lists remove the filters.
  */
 class UpdatePhotoAlbumRemoteOperation
+    @Suppress("LongParameterList") // one optional parameter per album property
     @JvmOverloads
     constructor(
         private val name: String,
         private val location: String? = null,
         private val description: String? = null,
         private val coverFileId: Long? = null,
-        private val collaborators: List<PhotoAlbumCollaborator>? = null
+        private val collaborators: List<PhotoAlbumCollaborator>? = null,
+        private val filters: String? = null
     ) : RemoteOperation<Unit>() {
         @Suppress("TooGenericExceptionCaught")
         override fun run(client: NextcloudClient): RemoteOperationResult<Unit> {
@@ -46,6 +51,7 @@ class UpdatePhotoAlbumRemoteOperation
                     description?.let { put(DESCRIPTION, it) }
                     coverFileId?.let { put(COVER, it.toString()) }
                     collaborators?.let { put(COLLABORATORS, collaboratorsJson(it)) }
+                    filters?.let { put(FILTERS, it) }
                 }
             if (values.isEmpty()) return RemoteOperationResult(ResultCode.OK)
             val method =
@@ -87,12 +93,14 @@ class UpdatePhotoAlbumRemoteOperation
             private const val DESCRIPTION = "nc:description"
             private const val COVER = "nc:cover"
             private const val COLLABORATORS = "nc:collaborators"
+            private const val FILTERS = "nc:filters"
             private val KEYS =
                 mapOf(
                     LOCATION to PhotoAlbumDav.LOCATION,
                     DESCRIPTION to PhotoAlbumDav.DESCRIPTION,
                     COVER to PhotoAlbumDav.COVER,
-                    COLLABORATORS to PhotoAlbumDav.COLLABORATORS
+                    COLLABORATORS to PhotoAlbumDav.COLLABORATORS,
+                    FILTERS to PhotoAlbumDav.FILTERS
                 )
 
             /** The JSON list the Photos web app sends: `[{"id":"bob","label":"Bob","type":0}]`. */

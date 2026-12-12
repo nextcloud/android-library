@@ -83,6 +83,16 @@ class PhotoAlbumRemoteOperationsIT : AbstractIT() {
     }
 
     @Test
+    fun filtersAreStoredAndReadBack() {
+        assertTrue(CreatePhotoAlbumRemoteOperation(ALBUM).execute(nextcloudClient).isSuccess)
+        val filters = """{"date-range":[{"start":1735689600000,"end":1738281600000}],"places":["Lisbon"]}"""
+        assertTrue(UpdatePhotoAlbumRemoteOperation(ALBUM, filters = filters).execute(nextcloudClient).isSuccess)
+
+        val album = GetPhotoAlbumRemoteOperation(ALBUM).execute(nextcloudClient).resultData!!
+        assertTrue(album.filters, album.filters!!.contains("\"places\":[\"Lisbon\"]"))
+    }
+
+    @Test
     fun sharesWithAUserFoundBySearch() {
         val other = client2.userId
         val self = nextcloudClient.getUserIdPlain()
