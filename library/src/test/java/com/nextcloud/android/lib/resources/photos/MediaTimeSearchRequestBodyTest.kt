@@ -56,8 +56,20 @@ class MediaTimeSearchRequestBodyTest {
     fun folderAndOffset() {
         val body = build(query.copy(folder = "/Camera Uploads/ä", pageSize = 50, offset = 100))
 
-        assertTrue(body.contains("<d:href>/files/admin/Camera%20Uploads/%C3%A4</d:href>"))
+        // A plain path: Nextcloud does not decode it ("Camera%20Uploads" finds nothing).
+        assertTrue(body, body.contains("<d:href>/files/admin/Camera Uploads/ä</d:href>"))
         assertTrue(body.contains("<d:nresults>50</d:nresults><ns:firstresult>100</ns:firstresult>"))
+    }
+
+    @Test
+    fun scopeIsAPlainPathWithOnlyTheXmlEscaped() {
+        val body =
+            MediaTimeSearchRequestBody.build(query.copy(folder = "Anna's <photos>/ä & b/"), "user name").also {
+                DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(it.byteInputStream())
+            }
+
+        assertTrue(body, body.contains("<d:href>/files/user name/Anna's &lt;photos&gt;/ä &amp; b</d:href>"))
+        assertTrue(body, !body.contains("%20"))
     }
 
     @Test
