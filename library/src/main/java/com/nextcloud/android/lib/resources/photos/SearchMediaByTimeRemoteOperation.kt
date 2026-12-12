@@ -27,7 +27,7 @@ class SearchMediaByTimeRemoteOperation(
 ) : RemoteOperation<MediaTimeSearchPage>() {
     @Suppress("TooGenericExceptionCaught")
     override fun run(client: NextcloudClient): RemoteOperationResult<MediaTimeSearchPage> {
-        val body = MediaTimeSearchRequestBody.build(query, client.getUserIdEncoded())
+        val body = MediaTimeSearchRequestBody.build(query, client.getUserIdPlain())
         val searchMethod = SearchMethod(client.davUri.toString(), body.toRequestBody(XML_MEDIA_TYPE.toMediaType()))
         return try {
             val status = client.execute(searchMethod)
