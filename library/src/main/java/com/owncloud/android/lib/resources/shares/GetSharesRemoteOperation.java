@@ -10,6 +10,7 @@
  */
 package com.owncloud.android.lib.resources.shares;
 
+import com.nextcloud.common.NextcloudClient;
 import com.nextcloud.common.SessionTimeOut;
 import com.nextcloud.common.SessionTimeOutKt;
 import com.owncloud.android.lib.common.OwnCloudClient;
@@ -86,6 +87,38 @@ public class GetSharesRemoteOperation extends RemoteOperation<List<OCShare>> {
             result = new RemoteOperationResult<>(e);
             Log_OC.e(TAG, "Exception while getting remote shares ", e);
 
+        } finally {
+            if (get != null) {
+                get.releaseConnection();
+            }
+        }
+        return result;
+    }
+
+    /**
+     * The same on a {@link NextcloudClient}, so that it also works for single sign-on accounts, whose requests go
+     * through the Files app.
+     */
+    @Override
+    public RemoteOperationResult<List<OCShare>> run(NextcloudClient client) {
+        RemoteOperationResult<List<OCShare>> result;
+        com.nextcloud.operations.GetMethod get = null;
+        try {
+            String query = sharedWithMe ? "?shared_with_me=true" : "?" + INCLUDE_TAGS;
+            get = new com.nextcloud.operations.GetMethod(client.getBaseUri() + ShareUtils.SHARING_API_PATH + query, true);
+            int status = client.execute(get);
+            if (isSuccess(status)) {
+                ShareToRemoteOperationResultParser parser = new ShareToRemoteOperationResultParser(
+                    new ShareXMLParser()
+                );
+                parser.setServerBaseUri(client.getBaseUri());
+                result = parser.parse(get.getResponseBodyAsString());
+            } else {
+                result = new RemoteOperationResult<>(false, get);
+            }
+        } catch (Exception e) {
+            result = new RemoteOperationResult<>(e);
+            Log_OC.e(TAG, "Exception while getting remote shares ", e);
         } finally {
             if (get != null) {
                 get.releaseConnection();
