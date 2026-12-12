@@ -31,7 +31,8 @@ class PhotoSearchRequestBodyTest {
         val body = build(query)
 
         assertTrue(body.contains("<d:scope><d:href>/files/admin/Photos</d:href><d:depth>infinity</d:depth></d:scope>"))
-        assertTrue(body.contains("<d:href>/files/admin/Camera%20Uploads/%C3%A4%26%C3%B6</d:href>"))
+        // A plain path: Nextcloud does not decode it ("Camera%20Uploads" finds nothing); only XML is escaped.
+        assertTrue(body, body.contains("<d:href>/files/admin/Camera Uploads/ä&amp;ö</d:href>"))
         assertTrue(
             body.contains(
                 "<d:or><d:eq><d:prop><d:getcontenttype/></d:prop><d:literal>image/jpeg</d:literal></d:eq>" +
