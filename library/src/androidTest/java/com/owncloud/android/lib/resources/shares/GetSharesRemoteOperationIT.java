@@ -209,6 +209,17 @@ public class GetSharesRemoteOperationIT extends AbstractIT {
 
         resultSharedWithMe = sutSharedWithMe.execute(client);
         assertEquals(1, resultSharedWithMe.getResultData().size());
+
+        // The same on NextcloudClient
+        result = sut.execute(nextcloudClient);
+        assertTrue(result.isSuccess());
+        assertEquals(1, result.getResultData().size());
+
+        resultSharedWithMe = sutSharedWithMe.execute(nextcloudClient);
+        assertTrue(resultSharedWithMe.isSuccess());
+        assertEquals(1, resultSharedWithMe.getResultData().size());
+        assertEquals("/shareToUser/", resultSharedWithMe.getResultData().get(0).getPath());
+        assertTrue(resultSharedWithMe.getResultData().get(0).isFolder());
     }
 
     @Test
