@@ -96,3 +96,9 @@ git clone --depth 1 -b $SERVER_VERSION_MAIN https://github.com/nextcloud/viewer.
 php /var/www/html/occ app:enable -f viewer
 
 php /var/www/html/occ config:system:set ratelimit.protection.enabled --value false --type bool
+
+# needed for external storage auth tests (see ExternalStorageRemoteOperationIT.kt)
+php /var/www/html/occ app:enable files_external
+php /var/www/html/occ config:system:set allow_local_remote_servers --value true --type bool
+EXT_MOUNT_ID=$(php /var/www/html/occ files_external:create -c host=localhost -c root=/remote.php/webdav -c secure=false /ExtDav dav password::userprovided | grep -oE '[0-9]+$')
+php /var/www/html/occ files_external:applicable --add-user user1 "$EXT_MOUNT_ID"
