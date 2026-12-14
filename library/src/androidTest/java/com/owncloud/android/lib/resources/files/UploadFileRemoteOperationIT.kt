@@ -13,6 +13,10 @@ import com.owncloud.android.lib.resources.files.model.RemoteFile
 import com.owncloud.android.lib.resources.status.GetCapabilitiesRemoteOperation
 import com.owncloud.android.lib.resources.status.NextcloudVersion
 import junit.framework.TestCase.assertEquals
+import org.apache.commons.httpclient.methods.PutMethod
+import org.apache.jackrabbit.webdav.client.methods.MkColMethod
+import org.apache.jackrabbit.webdav.client.methods.MoveMethod
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -74,6 +78,22 @@ class UploadFileRemoteOperationIT : AbstractIT() {
         val remotePath = "/someFolder/someSubfolder/testInSubfolder.md"
         val createCollections = true
         upload(remotePath, createCollections)
+    }
+
+    @Test
+    fun chunkedUploadAutoCreateFolderIsNotSupported() {
+        testOnlyOnServer(NextcloudVersion.nextcloud_32)
+
+        val uploadFolderUri = "${client.uploadUri}/${client.userId}/chunked"
+        client.executeMethod(MkColMethod(uploadFolderUri))
+        client.executeMethod(PutMethod("$uploadFolderUri/000001"))
+
+        val move = MoveMethod("$uploadFolderUri/.file", client.getFilesDavUri("/notExistingFolder/chunked.md"), true)
+        move.addRequestHeader("X-NC-WebDAV-Auto-Mkcol", "1")
+        client.executeMethod(move)
+
+        // fails once the server supports it: https://github.com/nextcloud/server/issues/57875
+        assertFalse(move.succeeded())
     }
 
     private fun upload(
