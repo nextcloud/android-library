@@ -23,5 +23,6 @@
     <string name="error_copying_sample_file">Sample file could not be saved in temporal folder; upload will not work</string>
     <string name="sample_file_name">nc_logo.png</string>
     <string name="sample_file_mimetype">image/png</string>
-    <string name="error_deleting_local_file">Downloaded file could not be deleted</string>   
+    <string name="error_deleting_local_file">Downloaded file could not be deleted</string>
+    <string name="intro">ℹ️ Set a Nextcloud test instance credentials in values/setup.xml</string>
 </resources>

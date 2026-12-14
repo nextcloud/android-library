@@ -2,20 +2,32 @@
 <!--
  ~ Nextcloud Android client application
  ~
- ~ SPDX-FileCopyrightText: 2016-2024 Nextcloud GmbH and Nextcloud contributors
+ ~ SPDX-FileCopyrightText: 2016-2026 Nextcloud GmbH and Nextcloud contributors
+ ~ SPDX-FileCopyrightText: 2026 Daniele Verducci <daniele.verducci@nextcloud.com>
  ~ SPDX-FileCopyrightText: 2015 ownCloud Inc.
  ~ SPDX-License-Identifier: MIT
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:padding="@dimen/standard_padding"
     android:fitsSystemWindows="true">
+
+    <TextView
+        android:id="@+id/text_intro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentTop="true"
+        android:gravity="center_horizontal"
+        android:padding="@dimen/standard_padding"
+        android:text="@string/intro"/>
 
     <Button
         android:id="@+id/button_refresh"
         style="@style/ButtonStyle"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentTop="true"
+        android:layout_below="@id/text_intro"
         android:text="@string/refresh"
         android:onClick="onClickHandler" />
 
