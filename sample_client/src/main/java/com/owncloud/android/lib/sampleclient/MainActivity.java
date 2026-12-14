@@ -18,6 +18,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -59,7 +60,7 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
 
     private FilesArrayAdapter mFilesAdapter;
 
-    private View mFrame;
+    private ImageView mFrame;
 
     /**
      * Called when the activity is first created.
@@ -220,7 +221,7 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
             Toast.makeText(this, R.string.error_deleting_local_file, Toast.LENGTH_SHORT).show();
         } else {
             ((TextView) findViewById(R.id.download_progress)).setText("0%");
-            findViewById(R.id.frame).setBackgroundDrawable(null);
+            mFrame.setImageDrawable(null);
         }
     }
 
@@ -285,7 +286,7 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
     @SuppressWarnings("deprecation")
     private void onSuccessfulDownload(DownloadFileRemoteOperation operation, RemoteOperationResult result) {
         BitmapDrawable bDraw = new BitmapDrawable(getResources(), getDownloadedFile().getAbsolutePath());
-        mFrame.setBackgroundDrawable(bDraw);
+        mFrame.setImageDrawable(bDraw);
     }
 
     @Override

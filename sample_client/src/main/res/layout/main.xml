@@ -55,13 +55,14 @@
         android:text="@string/delete_remote_file"
         android:onClick="onClickHandler" />
 
-    <FrameLayout
+    <ImageView
         android:id="@id/frame"
         android:layout_width="match_parent"
         android:layout_height="@dimen/frame_height"
         android:layout_alignParentLeft="true"
         android:layout_alignParentRight="true"
-        android:layout_above="@+id/button_download"></FrameLayout>
+        android:layout_above="@+id/button_download"
+        android:scaleType="centerInside"/>
 
     <Button
         android:id="@id/button_download"
