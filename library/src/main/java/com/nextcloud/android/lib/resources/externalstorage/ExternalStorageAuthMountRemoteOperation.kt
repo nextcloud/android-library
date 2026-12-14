@@ -29,6 +29,7 @@ import java.io.IOException
  * Success means the credentials are _stored_, check [ExternalStorageAuthResponse.status] to know if they are _valid_.
  * Fails with [ResultCode.PASSWORD_CONFIRMATION_REQUIRED] when the server requires the login password (Nextcloud 34+).
  */
+@Suppress("ReturnCount")
 class ExternalStorageAuthMountRemoteOperation(
     private val mountId: Long,
     private val credentials: ExternalStorageCredentials
