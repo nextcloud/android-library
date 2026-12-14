@@ -14,6 +14,7 @@ import com.nextcloud.android.lib.resources.externalstorage.model.MountScope
 import com.nextcloud.android.lib.resources.externalstorage.model.StorageStatus
 import com.nextcloud.common.NextcloudClient
 import com.owncloud.android.AbstractIT
+import com.owncloud.android.lib.resources.status.NextcloudVersion
 import okhttp3.Credentials
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -43,6 +44,8 @@ class ExternalStorageRemoteOperationIT : AbstractIT() {
 
     @Test
     fun authWithValidCredentials() {
+        testOnlyOnServer(NextcloudVersion.nextcloud_30)
+
         val mount = findMount()
 
         val result =
@@ -60,6 +63,8 @@ class ExternalStorageRemoteOperationIT : AbstractIT() {
 
     @Test
     fun authWithInvalidCredentialsIsStoredButNotValid() {
+        testOnlyOnServer(NextcloudVersion.nextcloud_30)
+
         val mount = findMount()
 
         val result =
@@ -74,6 +79,8 @@ class ExternalStorageRemoteOperationIT : AbstractIT() {
 
     @Test
     fun authOnUnknownMountFails() {
+        testOnlyOnServer(NextcloudVersion.nextcloud_30)
+
         val credentials = ExternalStorageCredentials(TARGET_USER, TARGET_USER)
         val result = ExternalStorageAuthMountRemoteOperation(UNKNOWN_MOUNT_ID, credentials).execute(mountUserClient)
 
