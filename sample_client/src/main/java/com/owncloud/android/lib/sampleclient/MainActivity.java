@@ -199,8 +199,10 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
     private void startDownload() {
         File downFolder = new File(getCacheDir(), getString(R.string.download_folder_path));
         downFolder.mkdir();
-        String remotePath = FileUtils.PATH_SEPARATOR + getSampleFile().getName();
-        DownloadFileRemoteOperation downloadOperation = new DownloadFileRemoteOperation(remotePath, downFolder.getAbsolutePath());
+        File sampleFile = getSampleFile();
+        String remotePath = FileUtils.PATH_SEPARATOR + sampleFile.getName();
+        DownloadFileRemoteOperation downloadOperation =
+                new DownloadFileRemoteOperation(remotePath, downFolder.getAbsolutePath(), sampleFile.length());
         downloadOperation.addProgressListener(this);
         // NextcloudClient has no asynchronous execute(): run on a worker thread and post the result back
         new Thread(() -> {
