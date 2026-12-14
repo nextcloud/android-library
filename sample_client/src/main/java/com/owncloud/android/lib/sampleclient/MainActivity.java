@@ -14,7 +14,6 @@ import android.app.Activity;
 import android.content.res.AssetManager;
 import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
@@ -23,6 +22,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.nextcloud.common.NextcloudClient;
 import com.owncloud.android.lib.common.OwnCloudClient;
 import com.owncloud.android.lib.common.OwnCloudClientFactory;
 import com.owncloud.android.lib.common.OwnCloudCredentialsFactory;
@@ -45,13 +45,17 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import okhttp3.Credentials;
+
 public class MainActivity extends Activity implements OnRemoteOperationListener, OnDatatransferProgressListener {
 
     private static final String TAG = MainActivity.class.getCanonicalName();
 
     private Handler mHandler;
 
-    private OwnCloudClient mClient;
+    private OwnCloudClient mOwnCloudClient;
+
+    private NextcloudClient mNextcloudClient;
 
     private FilesArrayAdapter mFilesAdapter;
 
@@ -68,14 +72,25 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
         mHandler = new Handler();
 
         Uri serverUri = Uri.parse(getString(R.string.server_base_url));
-        mClient = OwnCloudClientFactory.createOwnCloudClient(serverUri, this, true);
-        mClient.setCredentials(
+        // We are in the process of migrating from OwnCloudClient to NextcloudClient. Some operations, like RefreshOperation
+        // and UploadOperation, still rely on OwnCloudClient, but this will change in the future.
+        mOwnCloudClient = OwnCloudClientFactory.createOwnCloudClient(serverUri, this, true);
+        mOwnCloudClient.setCredentials(
                 OwnCloudCredentialsFactory.newBasicCredentials(
                         getString(R.string.username),
                         getString(R.string.password)
                 )
         );
-        mClient.setUserId(getString(R.string.username));
+        mOwnCloudClient.setUserId(getString(R.string.username));
+
+        // NextcloudClient is the updated client, and that's what should be used wherever possible.
+        mNextcloudClient = OwnCloudClientFactory.createNextcloudClient(
+                serverUri,
+                getString(R.string.username),
+                Credentials.basic(getString(R.string.username), getString(R.string.password)),
+                this,
+                true
+        );
 
         mFilesAdapter = new FilesArrayAdapter(this, R.layout.file_in_list);
         ((ListView) findViewById(R.id.list_view)).setAdapter(mFilesAdapter);
@@ -108,8 +123,7 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
     @Override
     public void onDestroy() {
         File upFolder = new File(getCacheDir(), getString(R.string.upload_folder_path));
-        File upFile = upFolder.listFiles()[0];
-        upFile.delete();
+        new File(upFolder, getString(R.string.sample_file_name)).delete();
         upFolder.delete();
         super.onDestroy();
     }
@@ -117,6 +131,10 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
 
     public void onClickHandler(View button) {
         int id = button.getId();
+        if (id != R.id.button_delete_local && !isSetupComplete()) {
+            Toast.makeText(this, R.string.error_missing_setup, Toast.LENGTH_LONG).show();
+            return;
+        }
         if (id == R.id.button_refresh) {
             startRefresh();
         } else if (id == R.id.button_upload) {
@@ -132,14 +150,29 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
         }
     }
 
+    private boolean isSetupComplete() {
+        return !getString(R.string.server_base_url).isEmpty()
+                && !getString(R.string.username).isEmpty()
+                && !getString(R.string.password).isEmpty();
+    }
+
+    private File getSampleFile() {
+        File upFolder = new File(getCacheDir(), getString(R.string.upload_folder_path));
+        return new File(upFolder, getString(R.string.sample_file_name));
+    }
+
+    private File getDownloadedFile() {
+        File downFolder = new File(getCacheDir(), getString(R.string.download_folder_path));
+        return new File(downFolder, getString(R.string.sample_file_name));
+    }
+
     private void startRefresh() {
         ReadFolderRemoteOperation refreshOperation = new ReadFolderRemoteOperation(FileUtils.PATH_SEPARATOR);
-        refreshOperation.execute(mClient, this, mHandler);
+        refreshOperation.execute(mOwnCloudClient, this, mHandler);
     }
 
     private void startUpload() {
-        File upFolder = new File(getCacheDir(), getString(R.string.upload_folder_path));
-        File fileToUpload = upFolder.listFiles()[0];
+        File fileToUpload = getSampleFile();
         String remotePath = FileUtils.PATH_SEPARATOR + fileToUpload.getName();
         String mimeType = getString(R.string.sample_file_mimetype);
 
@@ -154,33 +187,34 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
                         timeStamp
                 );
         uploadOperation.addDataTransferProgressListener(this);
-        uploadOperation.execute(mClient, this, mHandler);
+        uploadOperation.execute(mOwnCloudClient, this, mHandler);
     }
 
     private void startRemoteDeletion() {
-        File upFolder = new File(getCacheDir(), getString(R.string.upload_folder_path));
-        File fileToUpload = upFolder.listFiles()[0];
-        String remotePath = FileUtils.PATH_SEPARATOR + fileToUpload.getName();
+        String remotePath = FileUtils.PATH_SEPARATOR + getSampleFile().getName();
         RemoveFileRemoteOperation removeOperation = new RemoveFileRemoteOperation(remotePath);
-        removeOperation.execute(mClient, this, mHandler);
+        removeOperation.execute(mOwnCloudClient, this, mHandler);
     }
 
     private void startDownload() {
         File downFolder = new File(getCacheDir(), getString(R.string.download_folder_path));
         downFolder.mkdir();
-        File upFolder = new File(getCacheDir(), getString(R.string.upload_folder_path));
-        File fileToUpload = upFolder.listFiles()[0];
-        String remotePath = FileUtils.PATH_SEPARATOR + fileToUpload.getName();
+        String remotePath = FileUtils.PATH_SEPARATOR + getSampleFile().getName();
         DownloadFileRemoteOperation downloadOperation = new DownloadFileRemoteOperation(remotePath, downFolder.getAbsolutePath());
         downloadOperation.addProgressListener(this);
-        downloadOperation.execute(mClient, this, mHandler);
+        // NextcloudClient has no asynchronous execute(): run on a worker thread and post the result back
+        new Thread(() -> {
+            RemoteOperationResult<Object> result = downloadOperation.execute(mNextcloudClient);
+            mHandler.post(() -> onRemoteOperationFinish(downloadOperation, result));
+        }).start();
     }
 
     @SuppressWarnings("deprecation")
     private void startLocalDeletion() {
-        File downFolder = new File(getCacheDir(), getString(R.string.download_folder_path));
-        File downloadedFile = downFolder.listFiles()[0];
-        if (!downloadedFile.delete() && downloadedFile.exists()) {
+        File downloadedFile = getDownloadedFile();
+        if (!downloadedFile.exists()) {
+            Toast.makeText(this, R.string.error_no_local_file, Toast.LENGTH_SHORT).show();
+        } else if (!downloadedFile.delete() && downloadedFile.exists()) {
             Toast.makeText(this, R.string.error_deleting_local_file, Toast.LENGTH_SHORT).show();
         } else {
             ((TextView) findViewById(R.id.download_progress)).setText("0%");
@@ -191,7 +225,11 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
     @Override
     public void onRemoteOperationFinish(RemoteOperation operation, RemoteOperationResult result) {
         if (!result.isSuccess()) {
-            Toast.makeText(this, R.string.todo_operation_finished_in_fail, Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    getString(R.string.operation_failed, result.getLogMessage(this)),
+                    Toast.LENGTH_LONG
+            ).show();
             Log.e(TAG, result.getLogMessage(this), result.getException());
 
         } else if (operation instanceof ReadFolderRemoteOperation) {
@@ -207,7 +245,7 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
             onSuccessfulDownload((DownloadFileRemoteOperation) operation, result);
 
         } else {
-            Toast.makeText(this, R.string.todo_operation_finished_in_success, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.operation_succeeded, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -223,7 +261,10 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
 			mFilesAdapter.add(it.next());
 		}
 
-		mFilesAdapter.remove(mFilesAdapter.getItem(0));
+		// the first entry is the listed folder itself
+		if (!mFilesAdapter.isEmpty()) {
+			mFilesAdapter.remove(mFilesAdapter.getItem(0));
+		}
 		mFilesAdapter.notifyDataSetChanged();
 	}
 
@@ -241,9 +282,7 @@ public class MainActivity extends Activity implements OnRemoteOperationListener,
 
     @SuppressWarnings("deprecation")
     private void onSuccessfulDownload(DownloadFileRemoteOperation operation, RemoteOperationResult result) {
-        File downFolder = new File(getCacheDir(), getString(R.string.download_folder_path));
-        File downloadedFile = downFolder.listFiles()[0];
-        BitmapDrawable bDraw = new BitmapDrawable(getResources(), downloadedFile.getAbsolutePath());
+        BitmapDrawable bDraw = new BitmapDrawable(getResources(), getDownloadedFile().getAbsolutePath());
         mFrame.setBackgroundDrawable(bDraw);
     }
 
