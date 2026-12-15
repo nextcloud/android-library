@@ -682,7 +682,7 @@ public class RemoteOperationResult<T extends Object> implements Serializable {
             return "The file name contains an forbidden character";
 
         } else if (mCode == ResultCode.FILE_NOT_FOUND) {
-            return "Local file does not exist";
+            return "File does not exist";
 
         } else if (mCode == ResultCode.SYNC_CONFLICT) {
             return "Synchronization conflict";

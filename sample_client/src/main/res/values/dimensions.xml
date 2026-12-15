@@ -8,4 +8,5 @@
 -->
 <resources>
     <dimen name="frame_height">120dp</dimen>
+    <dimen name="standard_spacing">10dp</dimen>
 </resources>
