@@ -33,13 +33,13 @@ php /var/www/html/occ group:adduser users user1
 php /var/www/html/occ group:adduser users user2
 php /var/www/html/occ group:adduser users test
 
-git clone --depth=1 -b $SERVER_VERSION_MASTER https://github.com/nextcloud/activity.git /var/www/html/apps/activity/
+git clone --depth=1 -b $SERVER_VERSION_MAIN https://github.com/nextcloud/activity.git /var/www/html/apps/activity/
 php /var/www/html/occ app:enable -f activity
 
 git clone --depth=1 -b $SERVER_VERSION_MAIN https://github.com/nextcloud/text.git /var/www/html/apps/text/
 php /var/www/html/occ app:enable -f text
 
-git clone --depth=1 -b $SERVER_VERSION_MASTER https://github.com/nextcloud/end_to_end_encryption.git  /var/www/html/apps/end_to_end_encryption/
+git clone --depth=1 -b $SERVER_VERSION_MAIN https://github.com/nextcloud/end_to_end_encryption.git  /var/www/html/apps/end_to_end_encryption/
 php /var/www/html/occ app:enable -f end_to_end_encryption
 
 git clone --depth=1 -b $SERVER_VERSION_MASTER https://github.com/nextcloud/password_policy.git  /var/www/html/apps/password_policy/
@@ -92,7 +92,7 @@ git clone --depth 1 -b $SERVER_VERSION_MASTER https://github.com/nextcloud/recom
 cd /var/www/html/apps/recommendations; composer install --no-dev
 php /var/www/html/occ app:enable -f recommendations
 
-git clone --depth 1 -b $SERVER_VERSION_MASTER https://github.com/nextcloud/viewer.git /var/www/html/apps/viewer/
+git clone --depth 1 -b $SERVER_VERSION_MAIN https://github.com/nextcloud/viewer.git /var/www/html/apps/viewer/
 php /var/www/html/occ app:enable -f viewer
 
 php /var/www/html/occ config:system:set ratelimit.protection.enabled --value false --type bool
