@@ -3,7 +3,7 @@
     <string name="account_not_new">Kontot finns redan när ett nytt konto skapas</string>
     <string name="account_not_the_same">Autentiserad med ett annat konto än det som utför uppdateringen</string>
     <string name="bad_oc_version">Ingen giltig Nextcloud-version hittades på servern</string>
-    <string name="connect_timeout_exception">Tidsgräns för anslutning överskriden</string>
+    <string name="connect_timeout_exception">Tidsgränsen för anslutningen överskreds</string>
     <string name="exception_using_account">Fel när kontot används</string>
     <string name="file_locked">Filen är för närvarande låst av en annan användare eller process</string>
     <string name="file_not_found">Den lokala filen finns inte</string>
@@ -13,7 +13,7 @@
     <string name="json_exception">JSON-fel</string>
     <string name="local_storage_full">Det lokala lagringsutrymmet är fullt</string>
     <string name="local_storage_not_moved">Fel när filen flyttades till målkatalogen</string>
-    <string name="malformed_url_exception">Felaktigt formaterad URL</string>
+    <string name="malformed_url_exception">Felaktig webbadress</string>
     <string name="message_install_client_cert">Vill du installera ett TLS-klientcertifikat\?</string>
     <string name="no_network_connection">Ingen nätverksanslutning</string>
     <string name="notification_channel_name">Nextcloud-anslutning</string>
