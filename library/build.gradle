@@ -62,6 +62,7 @@ configurations {
 
 dependencies {
     implementation "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0"
+    api "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
 
     implementation 'org.apache.jackrabbit:jackrabbit-webdav:2.13.5'
     api 'com.squareup.okhttp3:okhttp:5.5.1'
@@ -81,6 +82,7 @@ dependencies {
     testImplementation "junit:junit:$junit_version"
     testImplementation 'org.mockito:mockito-core:5.24.0'
     testImplementation 'com.nhaarman.mockitokotlin2:mockito-kotlin:2.2.0'
+    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0"
 
     // dependencies for instrumented tests
     // JUnit4 Rules

@@ -16,6 +16,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@Suppress("DEPRECATION")
 class GetUserInfoRemoteOperationIT : AbstractIT() {
     @Test
     fun testGetUserNoQuota() {
