@@ -779,7 +779,7 @@ public class RemoteOperationResult<T extends Object> implements Serializable {
             return context.getString(R.string.invalid_character_in_name);
 
         } else if (mCode == ResultCode.FILE_NOT_FOUND) {
-            return context.getString(R.string.file_not_found);
+            return context.getString(R.string.file_does_not_exist);
 
         } else if (mCode == ResultCode.SYNC_CONFLICT) {
             return context.getString(R.string.sync_conflict);
