@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Sunucuda geçerli bir Nextcloud sürümü bulunamadı</string>
     <string name="connect_timeout_exception">Bağlantı zaman aşımı sorunu</string>
     <string name="exception_using_account">Hesap kullanılırken sorunu</string>
+    <string name="file_does_not_exist">Dosya bulunamadı</string>
     <string name="file_locked">Dosya şu anda başka bir kullanıcı veya işlem tarafından kilitlenmiş</string>
     <string name="file_not_found">Yerel dosya bulunamadı</string>
     <string name="http_violation">HTTP ihlali</string>

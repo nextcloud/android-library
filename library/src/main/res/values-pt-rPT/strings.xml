@@ -4,6 +4,7 @@
     <string name="account_not_the_same">Autenticado com uma conta diferente da que está sendo atualizada</string>
     <string name="bad_oc_version">Nenhuma versão válida do Nextcloud foi encontrada no servidor</string>
     <string name="exception_using_account">Exceção durante o uso da conta</string>
+    <string name="file_does_not_exist">Arquivo não existe</string>
     <string name="file_locked">O arquivo está atualmente trancado por outro usuário ou processo</string>
     <string name="file_not_found">O arquivo local não existe</string>
     <string name="http_violation">Violação HTTP</string>

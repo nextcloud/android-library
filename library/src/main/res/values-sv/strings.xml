@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Ingen giltig Nextcloud-version hittades på servern</string>
     <string name="connect_timeout_exception">Tidsgränsen för anslutningen överskreds</string>
     <string name="exception_using_account">Fel när kontot används</string>
+    <string name="file_does_not_exist">Filen finns inte</string>
     <string name="file_locked">Filen är för närvarande låst av en annan användare eller process</string>
     <string name="file_not_found">Den lokala filen finns inte</string>
     <string name="http_violation">Brott mot HTTP-protokollet</string>

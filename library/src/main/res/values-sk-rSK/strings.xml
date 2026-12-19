@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Nenašla sa žiadna platná verzia Nextcloud na serveri</string>
     <string name="connect_timeout_exception">Výnimka časového limitu spojenia</string>
     <string name="exception_using_account">Výnimka pri používaní účtu</string>
+    <string name="file_does_not_exist">Súbor neexistuje</string>
     <string name="file_locked">Súbor je momentálne zamknutý iným používateľom alebo procesom</string>
     <string name="file_not_found">Lokálny súbor neexistuje</string>
     <string name="http_violation">Chyba HTTP</string>

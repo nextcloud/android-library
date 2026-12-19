@@ -5,6 +5,7 @@
     <string name="bad_oc_version">На сервере не найдена допустимая версия Nextcloud</string>
     <string name="connect_timeout_exception">Исключение тайм-аута подключения</string>
     <string name="exception_using_account">Исключение при использовании учётной записи</string>
+    <string name="file_does_not_exist">Файл не существует</string>
     <string name="file_locked">Файл в данный момент заблокирован другим пользователем или процессом</string>
     <string name="file_not_found">Локальный файл не существует</string>
     <string name="http_violation">Нарушение HTTP</string>

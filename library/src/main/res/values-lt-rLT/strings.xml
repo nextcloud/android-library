@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Serveryje nerasta galiojančios „Nextcloud“ versijos</string>
     <string name="connect_timeout_exception">Prisijungimo skirtojo laiko išimtis</string>
     <string name="exception_using_account">Išimtis naudojant paskyrą</string>
+    <string name="file_does_not_exist">Failo nėra</string>
     <string name="file_locked">Failas šiuo metu yra užrakintas kito naudotojo ar proceso</string>
     <string name="file_not_found">Vietinio failo nėra</string>
     <string name="http_violation">HTTP pažeidimas</string>

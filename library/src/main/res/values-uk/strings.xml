@@ -5,6 +5,7 @@
     <string name="bad_oc_version">На цьому сервері не знайдено дійсну версію Nextcloud</string>
     <string name="connect_timeout_exception">Вичерпано час з\'єднання</string>
     <string name="exception_using_account">Виняток з використанням облікового запису</string>
+    <string name="file_does_not_exist">Файл відсутній</string>
     <string name="file_locked">Файл заблоковано іншим користувачем або процесом</string>
     <string name="file_not_found">Файл на пристрої відсутній</string>
     <string name="http_violation">Порушення HTTP</string>

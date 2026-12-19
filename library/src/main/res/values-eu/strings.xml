@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Zerbitzarian ez da NextCloud-en baliozko bertsiorik aurkitu</string>
     <string name="connect_timeout_exception">Konektatu denbora-mugaren salbuespena</string>
     <string name="exception_using_account">Salbuespena kontua erabiltzean</string>
+    <string name="file_does_not_exist">Fitxategia ez da existitzen</string>
     <string name="file_locked">Une honetan fitxategia beste erabiltzaile edo prozesu batek blokeatuta du</string>
     <string name="file_not_found">Fitxategi lokala ez da existitzen</string>
     <string name="http_violation">HTTP urraketa</string>

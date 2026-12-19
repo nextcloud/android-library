@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Serveris ei leidu õiget Nextcloudi versiooni</string>
     <string name="connect_timeout_exception">Ühenduse aegumise viga</string>
     <string name="exception_using_account">Viga konto kasutamisel</string>
+    <string name="file_does_not_exist">Faili pole olemas</string>
     <string name="file_locked">Fail on hetkel teise kasutaja või protsessi poolt lukustatud</string>
     <string name="file_not_found">Kohalikku faili pole olemas</string>
     <string name="http_violation">HTTP standardi rikkumine</string>

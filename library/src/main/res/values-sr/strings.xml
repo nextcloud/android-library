@@ -5,6 +5,7 @@
     <string name="bad_oc_version">На серверу није пронађена ниједна исправна Nextcloud верзија</string>
     <string name="connect_timeout_exception">Изузетак тајмаута повезивања</string>
     <string name="exception_using_account">Изузетак током коришћења налога</string>
+    <string name="file_does_not_exist">Фајл не постоји</string>
     <string name="file_locked">Фајл је тренутно закључао други корисник или процес</string>
     <string name="file_not_found">Локални фајл не постоји</string>
     <string name="http_violation">HTTP прекршај</string>

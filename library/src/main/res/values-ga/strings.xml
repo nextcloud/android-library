@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Níor aimsíodh leagan bailí Nextcloud ar an bhfreastalaí</string>
     <string name="connect_timeout_exception">Ceangail eisceacht am istigh</string>
     <string name="exception_using_account">Eisceacht agus cuntas á úsáid</string>
+    <string name="file_does_not_exist">Níl an comhad ann</string>
     <string name="file_locked">Tá an comhad faoi ghlas faoi láthair ag úsáideoir nó próiseas eile</string>
     <string name="file_not_found">Níl an comhad áitiúil ann</string>
     <string name="http_violation">Sárú HTTP</string>
