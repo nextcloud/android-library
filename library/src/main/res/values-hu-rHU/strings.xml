@@ -5,6 +5,7 @@
     <string name="bad_oc_version">A kiszolgálón nem található érvényes Nextcloud-verzió</string>
     <string name="connect_timeout_exception">Időtúllépési hiba a kapcsolódáskor</string>
     <string name="exception_using_account">Hiba a fiók használata során</string>
+    <string name="file_does_not_exist">A fájl nem létezik</string>
     <string name="file_locked">A fájlt jelenleg egy másik felhasználó vagy folyamat zárolja</string>
     <string name="file_not_found">A helyi fájl nem létezik</string>
     <string name="http_violation">HTTP hiba</string>

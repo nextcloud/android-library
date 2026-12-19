@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Aucune version valide de Nextcloud n\'a été trouvée sur le serveur</string>
     <string name="connect_timeout_exception">Exception de délai de connexion</string>
     <string name="exception_using_account">Exception lors de l\'utilisation du compte</string>
+    <string name="file_does_not_exist">Le fichier n’existe pas</string>
     <string name="file_locked">Le fichier est actuellement verrouillé par un autre utilisateur ou processus</string>
     <string name="file_not_found">Le fichier local n\'existe pas</string>
     <string name="http_violation">Violation HTTP</string>

@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Hakuna toleo halali la Nextcloud lililopatikana kwenye seva</string>
     <string name="connect_timeout_exception">Unganisha muda wa kuisha wa jambo la pekee </string>
     <string name="exception_using_account">Jambo la pekee wakati wa kutumia akaunti</string>
+    <string name="file_does_not_exist">Faili haipo</string>
     <string name="file_locked">Faili kwa sasa imefungwa na mtumiaji au mchakato mwingine</string>
     <string name="file_not_found">Faili ya ndani haipo</string>
     <string name="http_violation"> Ukiukaji wa HTTP</string>

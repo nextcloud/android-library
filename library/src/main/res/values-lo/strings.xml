@@ -5,6 +5,7 @@
     <string name="bad_oc_version">ເວີຊັນຂອງເຊີບເວີບໍ່ຮອງຮັບ</string>
     <string name="connect_timeout_exception">ການເຊື່ອມຕໍ່ໝົດເວລາ</string>
     <string name="exception_using_account">ເກີດຂໍ້ຜິດພາດໃນຂະນະນຳໃຊ້ບັນຊີ</string>
+    <string name="file_does_not_exist">File does not exist</string>
     <string name="file_locked">ໄຟລ໌ຖືກລັອກຢູ່</string>
     <string name="file_not_found">ບໍ່ພົບໄຟລ໌</string>
     <string name="http_violation">ການລະເມີດໂປຣໂຕຄໍ HTTP</string>

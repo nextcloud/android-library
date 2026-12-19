@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Tidak ditemukan versi Nextcloud yang valid di server</string>
     <string name="connect_timeout_exception">Eksepsi batas waktu koneksi</string>
     <string name="exception_using_account">Eksepsi saat menggunakan akun</string>
+    <string name="file_does_not_exist">File tidak ada</string>
     <string name="file_locked">Berkas sedang dikunci oleh pengguna atau proses lain</string>
     <string name="file_not_found">Berkas lokal tidak ada</string>
     <string name="http_violation">Pelanggaran HTTP</string>

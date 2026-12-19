@@ -5,6 +5,7 @@
     <string name="bad_oc_version">ไม่พบเวอร์ชัน Nextcloud ที่ใช้งานได้บนเซิร์ฟเวอร์</string>
     <string name="connect_timeout_exception">ผิดพลาดหมดเวลาการเชื่อมต่อ</string>
     <string name="exception_using_account">เกิดข้อผิดพลาดขณะใช้งานบัญชี</string>
+    <string name="file_does_not_exist">ไม่มีไฟล์อยู่</string>
     <string name="file_locked">ไฟล์ถูกล็อกโดยผู้ใช้หรือกระบวนการอื่นอยู่ขณะนี้</string>
     <string name="file_not_found">ไฟล์ในเครื่องไม่มีอยู่จริง</string>
     <string name="http_violation">ละเมิด HTTP</string>

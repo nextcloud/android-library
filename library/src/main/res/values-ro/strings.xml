@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Pe server nu s-a găsit nicio versiune Nextcloud validă</string>
     <string name="connect_timeout_exception">Excepție: conexiunea a expirat</string>
     <string name="exception_using_account">Excepție la utilizarea contului</string>
+    <string name="file_does_not_exist">Fișierul nu există</string>
     <string name="file_locked">Fișierul este blocat în prezent de alt utilizator sau proces</string>
     <string name="file_not_found">Fișierul local nu există</string>
     <string name="http_violation">Încălcare a protocolului HTTP</string>

@@ -5,6 +5,7 @@
     <string name="bad_oc_version">هیچ نسخه معتبری از نکست کلود در سرور یافت نشد</string>
     <string name="connect_timeout_exception">استثنای زمان اتصال</string>
     <string name="exception_using_account">استثنا هنگام استفاده از حساب</string>
+    <string name="file_does_not_exist">فایل وجود ندارد</string>
     <string name="file_locked">فایل در حال حاضر توسط کاربر یا فرآیند دیگری قفل شده است</string>
     <string name="file_not_found">فایل محلی وجود ندارد</string>
     <string name="http_violation">نقض HTTP</string>

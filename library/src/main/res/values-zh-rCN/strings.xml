@@ -5,6 +5,7 @@
     <string name="bad_oc_version">服务器上未找到有效的 Nextcloud 版本</string>
     <string name="connect_timeout_exception">连接超时异常</string>
     <string name="exception_using_account">使用账户时发生异常</string>
+    <string name="file_does_not_exist">文件不存在</string>
     <string name="file_locked">当前文件已被其他用户或进程锁定</string>
     <string name="file_not_found">本地文件不存在</string>
     <string name="http_violation">HTTP违规</string>
