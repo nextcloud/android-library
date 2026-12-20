@@ -5,6 +5,7 @@
     <string name="bad_oc_version">Der blev ikke fundet en gyldig Nextcloud-version på serveren</string>
     <string name="connect_timeout_exception">Timeout ved forbindelse</string>
     <string name="exception_using_account">Fejl ved brug af kontoen</string>
+    <string name="file_does_not_exist">Filen findes ikke</string>
     <string name="file_locked">Filen er låst af en anden bruger eller proces</string>
     <string name="file_not_found">Den lokale fil findes ikke</string>
     <string name="http_violation">Brud på HTTP-protokollen</string>
