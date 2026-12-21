@@ -41,6 +41,7 @@ import static com.owncloud.android.lib.common.network.WebdavEntry.EXTENDED_PROPE
 import static com.owncloud.android.lib.common.network.WebdavEntry.EXTENDED_PROPERTY_SYSTEM_TAGS;
 import static com.owncloud.android.lib.common.network.WebdavEntry.EXTENDED_PROPERTY_CREATION_TIME;
 import static com.owncloud.android.lib.common.network.WebdavEntry.EXTENDED_PROPERTY_UPLOAD_TIME;
+import static com.owncloud.android.lib.common.network.WebdavEntry.EXTENDED_PROPERTY_METADATA_BLURHASH;
 import static com.owncloud.android.lib.common.network.WebdavEntry.EXTENDED_PROPERTY_METADATA_LIVE_PHOTO;
 import static com.owncloud.android.lib.common.network.WebdavEntry.EXTENDED_PROPERTY_FILE_DOWNLOAD_LIMITS;
 import static com.owncloud.android.lib.common.network.WebdavEntry.EXTENDED_PROPERTY_METADATA_PHOTOS_SIZE;
@@ -149,6 +150,7 @@ public class NcSearchMethod extends org.apache.jackrabbit.webdav.client.methods.
         Element creationTimeElement = query.createElementNS(NAMESPACE_NC, "nc:" + EXTENDED_PROPERTY_CREATION_TIME);
         Element uploadTimeElement = query.createElementNS(NAMESPACE_NC, "nc:" + EXTENDED_PROPERTY_UPLOAD_TIME);
         Element livePhotoElement = query.createElementNS(NAMESPACE_NC, "nc:" + EXTENDED_PROPERTY_METADATA_LIVE_PHOTO);
+        Element blurHashElement = query.createElementNS(NAMESPACE_NC, "nc:" + EXTENDED_PROPERTY_METADATA_BLURHASH);
         Element downloadLimitsElement = query.createElementNS(NAMESPACE_NC, "nc:" + EXTENDED_PROPERTY_FILE_DOWNLOAD_LIMITS);
         Element metaPhotosSizeElement = query.createElementNS(NAMESPACE_NC, "nc:" + EXTENDED_PROPERTY_METADATA_PHOTOS_SIZE);
         Element metaPhotosGpsElement = query.createElementNS(NAMESPACE_NC, "nc:" + EXTENDED_PROPERTY_METADATA_PHOTOS_GPS);
@@ -199,6 +201,7 @@ public class NcSearchMethod extends org.apache.jackrabbit.webdav.client.methods.
         selectPropsElement.appendChild(creationTimeElement);
         selectPropsElement.appendChild(uploadTimeElement);
         selectPropsElement.appendChild(livePhotoElement);
+        selectPropsElement.appendChild(blurHashElement);
         selectPropsElement.appendChild(downloadLimitsElement);
         selectPropsElement.appendChild(metaPhotosSizeElement);
         selectPropsElement.appendChild(metaPhotosGpsElement);

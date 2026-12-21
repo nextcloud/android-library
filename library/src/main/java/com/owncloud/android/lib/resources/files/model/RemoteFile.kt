@@ -59,6 +59,7 @@ class RemoteFile :
     var geoLocation: GeoLocation? = null
     var hidden = false
     var livePhoto: String? = null
+    var blurHash: String? = null
     var fileDownloadLimit: List<FileDownloadLimit> = emptyList()
 
     constructor() {
@@ -114,6 +115,7 @@ class RemoteFile :
         imageDimension = we.imageDimension
         geoLocation = we.geoLocation
         livePhoto = we.livePhoto
+        blurHash = we.blurHash
         hidden = we.hidden
         fileDownloadLimit = we.fileDownloadLimit
     }
@@ -148,6 +150,7 @@ class RemoteFile :
         tags = null
         hidden = false
         livePhoto = null
+        blurHash = null
         fileDownloadLimit = emptyList()
     }
 
@@ -189,6 +192,7 @@ class RemoteFile :
         lockToken = source.readString()
         livePhoto = source.readString()
         hidden = source.readInt() == 1
+        blurHash = source.readString()
     }
 
     override fun describeContents(): Int = this.hashCode()
@@ -225,6 +229,7 @@ class RemoteFile :
         dest.writeString(lockToken)
         dest.writeString(livePhoto)
         dest.writeInt(if (hidden) 1 else 0)
+        dest.writeString(blurHash)
     }
 
     companion object {

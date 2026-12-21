@@ -98,6 +98,8 @@ class WebdavEntry constructor(
         private set
     var livePhoto: String? = null
         private set
+    var blurHash: String? = null
+        private set
     var fileDownloadLimit = emptyList<FileDownloadLimit>()
 
     private val gson = Gson()
@@ -456,6 +458,11 @@ class WebdavEntry constructor(
                 livePhoto = prop.value.toString()
             }
 
+            prop = propSet[EXTENDED_PROPERTY_METADATA_BLURHASH, ncNamespace]
+            if (prop != null && prop.value != null) {
+                blurHash = prop.value.toString()
+            }
+
             // NC has hidden property <nc:hidden>
             prop = propSet[EXTENDED_PROPERTY_HIDDEN, ncNamespace]
             hidden =
@@ -674,6 +681,7 @@ class WebdavEntry constructor(
 
         const val EXTENDED_PROPERTY_METADATA_PHOTOS_SIZE = "metadata-photos-size"
         const val EXTENDED_PROPERTY_METADATA_PHOTOS_GPS = "metadata-photos-gps"
+        const val EXTENDED_PROPERTY_METADATA_BLURHASH = "metadata-blurhash"
         const val TRASHBIN_FILENAME = "trashbin-filename"
         const val TRASHBIN_ORIGINAL_LOCATION = "trashbin-original-location"
         const val TRASHBIN_DELETION_TIME = "trashbin-deletion-time"
