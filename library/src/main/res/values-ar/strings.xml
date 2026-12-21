@@ -5,6 +5,7 @@
     <string name="bad_oc_version">تعذر العثور على نسخة صالحة من نكست كلاود على الخادوم</string>
     <string name="connect_timeout_exception">إستثناء مهلة الاتصال</string>
     <string name="exception_using_account">الاستثناء إثناء استخدام الحساب</string>
+    <string name="file_does_not_exist">الملف غير موجود</string>
     <string name="file_locked">الملف مقفول حاليّاً من قِبَل مستخدِم أو عملية أخرى</string>
     <string name="file_not_found">الملف المحلي غير موجود</string>
     <string name="http_violation">إنتهاك HTTP</string>
@@ -22,6 +23,7 @@
     <string name="operation_cancelled">تمّ إلغاء العملية من قِبَل المُتّصِل</string>
     <string name="operation_cancelled_by_the_caller">تمّ إلغاء العملية من قِبَل المُتّصِل</string>
     <string name="operation_finished_http_code">العملية إنتهت بكود حالة HTTP : %1$d (%2$s)</string>
+    <string name="out_of_memory">لا توجد ذاكرة كافية لقراءة المحتوى</string>
     <string name="socket_exception">إستثناء مَقبَس socket</string>
     <string name="socket_timeout_exception">إستثناء مُهلة مَقبَس socket timeout </string>
     <string name="ssl_exception">إستثناء SSL</string>
