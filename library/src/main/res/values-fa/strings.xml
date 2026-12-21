@@ -23,6 +23,7 @@
     <string name="operation_cancelled">عملیات توسط تماس گیرنده لغو شد</string>
     <string name="operation_cancelled_by_the_caller">عملیات توسط تماس گیرنده لغو شد</string>
     <string name="operation_finished_http_code">عملیات با کد%1$d وضعیت HTTP (%2$s) به پایان رسید</string>
+    <string name="out_of_memory">حافظهٔ کافی برای خواندن محتوا وجود ندارد</string>
     <string name="socket_exception">استثنای سوکت</string>
     <string name="socket_timeout_exception">استثنای تایم اوت سوکت</string>
     <string name="ssl_exception">استثنا SSL</string>
