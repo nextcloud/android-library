@@ -17,7 +17,10 @@ import com.owncloud.android.lib.common.utils.Log_OC;
 
 import org.apache.commons.httpclient.HttpStatus;
 
-
+/**
+ * @deprecated use {@link com.nextcloud.android.lib.resources.users.UserRepository#editUser}
+ */
+@Deprecated
 public class SetUserInfoRemoteOperation extends RemoteOperation<Boolean> {
 
     private static final String TAG = SetUserInfoRemoteOperation.class.getSimpleName();

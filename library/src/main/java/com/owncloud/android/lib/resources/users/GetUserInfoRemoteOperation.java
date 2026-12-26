@@ -27,7 +27,9 @@ import java.util.HashMap;
  * @author masensio
  * @author David A. Velasco
  * @author Mario Danic
+ * @deprecated use {@link com.nextcloud.android.lib.resources.users.UserRepository#getCurrentUser}
  */
+@Deprecated
 public class GetUserInfoRemoteOperation extends OCSRemoteOperation<UserInfo> {
 
     private static final String TAG = GetUserInfoRemoteOperation.class.getSimpleName();

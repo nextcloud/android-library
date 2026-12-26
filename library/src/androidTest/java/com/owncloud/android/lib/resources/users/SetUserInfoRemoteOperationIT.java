@@ -21,6 +21,7 @@ import com.owncloud.android.lib.resources.status.OCCapability;
 
 import org.junit.Test;
 
+@SuppressWarnings("deprecation")
 public class SetUserInfoRemoteOperationIT extends AbstractIT {
     @Test
     public void testSetEmail() {
