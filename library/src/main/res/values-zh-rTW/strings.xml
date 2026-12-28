@@ -15,11 +15,11 @@
     <string name="local_storage_full">本機儲存空間已滿</string>
     <string name="local_storage_not_moved">移動檔案到最終目錄時發生錯誤</string>
     <string name="malformed_url_exception">URL 格式錯誤例外</string>
-    <string name="message_install_client_cert">您是否要安裝 TLS 客戶端憑證？</string>
+    <string name="message_install_client_cert">您是否要安裝 TLS 用戶端憑證？</string>
     <string name="no_network_connection">沒有網路連線</string>
     <string name="notification_channel_name">Nextcloud 連線</string>
-    <string name="notification_message_select_client_cert">選取 %1$s 的客戶端憑證：%2$d</string>
-    <string name="notification_title_select_client_cert">選取客戶端憑證</string>
+    <string name="notification_message_select_client_cert">選取 %1$s 的用戶端憑證：%2$d</string>
+    <string name="notification_title_select_client_cert">選取用戶端憑證</string>
     <string name="operation_cancelled">呼叫者取消操作</string>
     <string name="operation_cancelled_by_the_caller">呼叫者取消操作</string>
     <string name="operation_finished_http_code">操作完成，HTTP 狀態碼為 %1$d (%2$s)</string>
@@ -29,7 +29,7 @@
     <string name="ssl_exception">SSL 例外</string>
     <string name="ssl_recoverable_exception">SSL 可復原例外</string>
     <string name="sync_conflict">同步衝突</string>
-    <string name="title_no_client_cert">找不到客戶端憑證</string>
+    <string name="title_no_client_cert">找不到用戶端憑證</string>
     <string name="unexpected_exception">非預期的例外</string>
     <string name="unexpected_webdav_exception">非預期的 WebDAV 例外</string>
     <string name="unknown_host_exception">未知的主機例外</string>
