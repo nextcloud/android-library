@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
   <resources>
     <string name="account_not_new">Kontot finns redan när ett nytt konto skapas</string>
-    <string name="account_not_the_same">Autentiserad med ett annat konto än det som utför uppdateringen</string>
+    <string name="account_not_the_same">Autentiserad med ett annat konto än det som uppdateras</string>
     <string name="bad_oc_version">Ingen giltig Nextcloud-version hittades på servern</string>
     <string name="connect_timeout_exception">Tidsgränsen för anslutningen överskreds</string>
     <string name="exception_using_account">Fel när kontot används</string>
