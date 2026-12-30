@@ -12,9 +12,9 @@
     <string name="instance_not_configured">Nextcloud-servern är inte konfigurerad!</string>
     <string name="invalid_character_in_name">Filnamnet innehåller ett förbjudet tecken</string>
     <string name="json_exception">JSON-fel</string>
-    <string name="local_storage_full">Det lokala lagringsutrymmet är fullt</string>
+    <string name="local_storage_full">Fel när filen flyttades till målkatalogen</string>
     <string name="local_storage_not_moved">Fel när filen flyttades till målkatalogen</string>
-    <string name="malformed_url_exception">Felaktig webbadress</string>
+    <string name="malformed_url_exception">Felaktigt utformad webbadress</string>
     <string name="message_install_client_cert">Vill du installera ett TLS-klientcertifikat\?</string>
     <string name="no_network_connection">Ingen nätverksanslutning</string>
     <string name="notification_channel_name">Nextcloud-anslutning</string>
@@ -26,8 +26,8 @@
     <string name="out_of_memory">Minnet räcker inte för att läsa innehållet</string>
     <string name="socket_exception">Nätverksfel</string>
     <string name="socket_timeout_exception">Tidsgränsen för nätverksanslutningen överskreds</string>
-    <string name="ssl_exception">SSL-fel</string>
-    <string name="ssl_recoverable_exception">Återställningsbart SSL-fel</string>
+    <string name="ssl_exception">SSL-fel som kan återställas</string>
+    <string name="ssl_recoverable_exception">SSL-fel som kan återställas</string>
     <string name="sync_conflict">Synkroniseringskonflikt</string>
     <string name="title_no_client_cert">Inget klientcertifikat hittades</string>
     <string name="unexpected_exception">Oväntat fel</string>
