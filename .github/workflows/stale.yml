@@ -15,7 +15,7 @@ permissions: read-all
 
 jobs:
   stale:
-    runs-on: ubuntu-latest-low
+    runs-on: ubuntu-latest
     permissions:
       issues: write
       pull-requests: write
