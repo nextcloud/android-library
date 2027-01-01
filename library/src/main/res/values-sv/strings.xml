@@ -12,7 +12,7 @@
     <string name="instance_not_configured">Nextcloud-servern är inte konfigurerad!</string>
     <string name="invalid_character_in_name">Filnamnet innehåller ett förbjudet tecken</string>
     <string name="json_exception">JSON-fel</string>
-    <string name="local_storage_full">Fel när filen flyttades till målkatalogen</string>
+    <string name="local_storage_full">Det lokala lagringsutrymmet är fullt</string>
     <string name="local_storage_not_moved">Fel när filen flyttades till målkatalogen</string>
     <string name="malformed_url_exception">Felaktigt utformad webbadress</string>
     <string name="message_install_client_cert">Vill du installera ett TLS-klientcertifikat\?</string>
