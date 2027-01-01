@@ -28,7 +28,7 @@ concurrency:
 jobs:
   analyze:
     name: Analyze
-    runs-on: ubuntu-latest-max
+    runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
       actions: read
